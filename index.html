@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ENVY Asia ROAS Multiplier Model</title>
-<title>ENVY Asia ROAS Multipliers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -165,6 +164,7 @@
 
   /* tabs */
   .tabbar{
+    flex-wrap:wrap;
     position:sticky;
     top:env(safe-area-inset-top,0px);
     z-index:5;
@@ -549,14 +549,14 @@
     <span class="wordmark">envy</span>
     <div class="tagline">reach for exceptional</div>
     <h1 class="title">Asia ROAS Multiplier Model</h1>
-    <p class="subtitle">Directional spend-weighting by age and gender across three growth markets, with a future-demand modifier on the 18&#8211;35 recruitment and growth cohort &mdash; currently set to +0%.</p>
+    <p class="subtitle">Directional spend-weighting by age and gender across four markets, with FY27 penetration and frequency targeting, with a future-demand modifier on the 18&#8211;35 recruitment and growth cohort &mdash; currently set to +0%.</p>
   </div>
 </div>
 
 <div class="wrap">
 
   <section>
-    <p class="intro-note">Segment multiplier indexed off Brand Equity Index (BEI), with a future-demand modifier on 18&ndash;35, currently set to <strong>+0%</strong> (no uplift applied &mdash; raw and adjusted figures match). Each market indexes off its own Wave 2 Brand Health Tracker (NIQ, fielded 17&ndash;29 June 2026), broken out by age, gender and household income.</p>
+    <p class="intro-note">Segment multiplier indexed off Brand Equity Index (BEI), with a future-demand modifier on 18&ndash;35, currently set to <strong>+0%</strong> (no uplift applied &mdash; raw and adjusted figures match). Each market indexes off its own latest NIQ Brand Health Tracker, broken out by age, gender and household income: Vietnam Wave 3 (Nov 2026), Thailand and Taiwan Wave 2 (fielded 17&ndash;29 June 2026), Hong Kong Wave 2 (July 2026).</p>
 
     <div class="snapshot-wrap overflow-x">
       <table>
@@ -567,6 +567,7 @@
           <tr class="in-scope"><td>Vietnam</td><td class="num">97%</td><td class="num">90%</td><td class="num">100%</td><td class="num">100%</td></tr>
           <tr class="in-scope"><td>Thailand</td><td class="num">94%</td><td class="num">96%</td><td class="num">99%</td><td class="num">100%</td></tr>
           <tr class="in-scope"><td>Taiwan</td><td class="num">80%</td><td class="num">57%</td><td class="num">95%</td><td class="num">97%</td></tr>
+          <tr class="in-scope"><td>Hong Kong <span style="font-size:.78rem;color:var(--ink-muted);">(not in the 2025 concept test)</span></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
         </tbody>
       </table>
     </div>
@@ -579,25 +580,26 @@
     <div class="snapshot-wrap overflow-x">
       <table>
         <caption>ENVY demand-space index vs regional average = 100 (Kantar/T&amp;G)</caption>
-        <thead><tr><th>Demand space</th><th>Role</th><th class="num">Regional share</th><th class="num">Vietnam ix</th><th class="num">Thailand ix</th><th class="num">Taiwan ix</th></tr></thead>
+        <thead><tr><th>Demand space</th><th>Role</th><th class="num">Regional share</th><th class="num">Vietnam ix</th><th class="num">Thailand ix</th><th class="num">Taiwan ix</th><th class="num">Hong Kong ix</th></tr></thead>
         <tbody>
-          <tr class="in-scope"><td>Special Time to Celebrate</td><td>Primary</td><td class="num">5%</td><td class="num">133</td><td class="num">67</td><td class="num">58</td></tr>
-          <tr class="in-scope"><td>Sweet Treat</td><td>Stretch</td><td class="num">14%</td><td class="num">97</td><td class="num">136</td><td class="num">92</td></tr>
-          <tr><td style="color:var(--ink-muted);">Everyday Health</td><td style="color:var(--ink-muted);">Category whitespace, unbranded</td><td class="num" style="color:var(--ink-muted);">18%</td><td class="num" style="color:var(--ink-muted);">98</td><td class="num" style="color:var(--ink-muted);">76</td><td class="num" style="color:var(--ink-muted);">119</td></tr>
-          <tr><td style="color:var(--ink-muted);">Health Focus</td><td style="color:var(--ink-muted);">Category whitespace, unbranded</td><td class="num" style="color:var(--ink-muted);">19%</td><td class="num" style="color:var(--ink-muted);">101</td><td class="num" style="color:var(--ink-muted);">93</td><td class="num" style="color:var(--ink-muted);">90</td></tr>
-          <tr><td style="color:var(--ink-muted);">Feel-Good Finish</td><td style="color:var(--ink-muted);">Category whitespace, unbranded</td><td class="num" style="color:var(--ink-muted);">17%</td><td class="num" style="color:var(--ink-muted);">100</td><td class="num" style="color:var(--ink-muted);">98</td><td class="num" style="color:var(--ink-muted);">132</td></tr>
+          <tr class="in-scope"><td>Special Time to Celebrate</td><td>Primary</td><td class="num">5%</td><td class="num">133</td><td class="num">67</td><td class="num">58</td><td class="num">&mdash;</td></tr>
+          <tr class="in-scope"><td>Sweet Treat</td><td>Stretch</td><td class="num">14%</td><td class="num">97</td><td class="num">136</td><td class="num">92</td><td class="num">&mdash;</td></tr>
+          <tr><td style="color:var(--ink-muted);">Everyday Health</td><td style="color:var(--ink-muted);">Category whitespace, unbranded</td><td class="num" style="color:var(--ink-muted);">18%</td><td class="num" style="color:var(--ink-muted);">98</td><td class="num" style="color:var(--ink-muted);">76</td><td class="num" style="color:var(--ink-muted);">119</td><td class="num" style="color:var(--ink-muted);">&mdash;</td></tr>
+          <tr><td style="color:var(--ink-muted);">Health Focus</td><td style="color:var(--ink-muted);">Category whitespace, unbranded</td><td class="num" style="color:var(--ink-muted);">19%</td><td class="num" style="color:var(--ink-muted);">101</td><td class="num" style="color:var(--ink-muted);">93</td><td class="num" style="color:var(--ink-muted);">90</td><td class="num" style="color:var(--ink-muted);">&mdash;</td></tr>
+          <tr><td style="color:var(--ink-muted);">Feel-Good Finish</td><td style="color:var(--ink-muted);">Category whitespace, unbranded</td><td class="num" style="color:var(--ink-muted);">17%</td><td class="num" style="color:var(--ink-muted);">100</td><td class="num" style="color:var(--ink-muted);">98</td><td class="num" style="color:var(--ink-muted);">132</td><td class="num" style="color:var(--ink-muted);">&mdash;</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="section-note" style="margin:6px 0 0;">Index &lt;80 = under-index. 120+ = over-index. Apples hold 32&ndash;40% share of Health occasions regardless of brand.</p>
+    <p class="section-note" style="margin:6px 0 0;">Index &lt;80 = under-index. 120+ = over-index. Apples hold 32&ndash;40% share of Health occasions regardless of brand. Hong Kong is not covered by the Kantar/T&amp;G study, so it has no demand-space index.</p>
     <div class="callout">
       <strong>Scope:</strong> moments of consumption, not purchase occasions. Gifting excluded.
       <ul style="margin:10px 0 0;padding-left:18px;">
         <li>Vietnam: Special Time to Celebrate index 133 &mdash; highest of the three markets.</li>
         <li>Thailand: Sweet Treat index 136 (highest of three); Special Time to Celebrate index 67; Filling Fuel index 138.</li>
         <li>Taiwan: Special Time to Celebrate index 58 (lowest of three); Sweet Treat index 92; Everyday Health index 119; Health Focus index 90; Feel-Good Finish index 132.</li>
+        <li>Hong Kong: not in the Kantar study. Targeting there rests on the NIQ Wave 2 tracker and the FY27 market calendar.</li>
       </ul>
-      <span class="formula">Priority order: Vietnam &gt; Thailand &gt; Taiwan, ranked on Special Time to Celebrate index</span>
+      <span class="formula">Priority order: Vietnam &gt; Thailand &gt; Taiwan, ranked on Special Time to Celebrate index. Hong Kong not ranked (no index).</span>
     </div>
   </section>
 
@@ -605,6 +607,7 @@
     <button class="tab active" role="tab" aria-selected="true" data-tab="vietnam">Vietnam</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="thailand">Thailand</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="taiwan">Taiwan</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="hongkong">Hong Kong</button>
   </nav>
 
   <!-- ================= VIETNAM ================= -->
@@ -612,19 +615,21 @@
 
     <section>
       <h2>Market signal &mdash; Vietnam</h2>
-      <p class="section-note">Wave 2 Brand Health Tracker (NIQ, fielded 17&ndash;29 June 2026).</p>
+      <p class="section-note">Concept test (2025) and Wave 3 Brand Health Tracker (NIQ, Nov 2026).</p>
       <div class="stat-row">
         <div class="stat-chip">Desire<b>97%</b></div>
         <div class="stat-chip">Distinctiveness<b>90%</b></div>
         <div class="stat-chip">Purchase intent<b>100%</b></div>
         <div class="stat-chip">Brand fit<b>100%</b></div>
-        <div class="stat-chip highlight">Total BEI (W2)<b>4.4</b></div>
+        <div class="stat-chip highlight">Total BEI (W3)<b>4.4</b></div>
+        <div class="stat-chip">Household pen. (W3)<b>20.5%</b></div>
       </div>
       <div class="callout">
         <strong>Not a measured ROAS model.</strong> Multiplier = segment BEI &divide; total BEI. Assumption: brand equity correlates with media conversion efficiency.<br>
-        Purchase Intent 100%. Brand Fit 100%. Highest of three markets.<br>
+        Wave 3: total BEI 4.4, unchanged from Wave 2. 36&ndash;45 is now the strongest age band (BEI 5.2, up significantly), and high income 5.1.<br>
+        Household penetration 20.5% (Wave 3), against 26.3% in Wave 2 and an FY27 target of 29.0%. Brand used most often 41% against 60% current users.<br>
         Special Time to Celebrate index: 133 (ENVY Primary space, regional average = 100).<br>
-        Market priority: 1 of 3.
+        Market priority: 1 of 4.
         <span class="formula">multiplier = segment BEI &divide; total BEI (4.4)</span>
       </div>
     </section>
@@ -637,10 +642,10 @@
           <caption>By age</caption>
           <thead><tr><th>Age band</th><th class="num">BEI</th><th class="num">Multiplier</th></tr></thead>
           <tbody>
-            <tr><td>18&ndash;25</td><td class="num">3.1</td><td class="num">0.70x</td></tr>
-            <tr><td>26&ndash;35</td><td class="num">4.4</td><td class="num">1.00x</td></tr>
-            <tr><td>36&ndash;45</td><td class="num">4.5</td><td class="num">1.02x</td></tr>
-            <tr><td>46&ndash;60</td><td class="num">5.3</td><td class="num">1.20x</td></tr>
+            <tr><td>18&ndash;25</td><td class="num">3.8</td><td class="num">0.86x</td></tr>
+            <tr><td>26&ndash;35</td><td class="num">4.2</td><td class="num">0.95x</td></tr>
+            <tr><td>36&ndash;45</td><td class="num">5.2</td><td class="num">1.18x</td></tr>
+            <tr><td>46&ndash;60</td><td class="num">4.2</td><td class="num">0.95x</td></tr>
           </tbody>
         </table>
         <table>
@@ -665,17 +670,17 @@
           <div class="heatgrid">
             <div></div><div class="colhead">Male</div><div class="colhead">Female</div>
             <div class="lbl">18&ndash;25</div>
-            <div class="cell heat" data-value="0.67">0.67x<span class="agelabel">Male</span></div>
-            <div class="cell heat" data-value="0.75">0.75x<span class="agelabel">Female</span></div>
+            <div class="cell heat" data-value="0.82">0.82x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="0.92">0.92x<span class="agelabel">Female</span></div>
             <div class="lbl">26&ndash;35</div>
-            <div class="cell heat" data-value="0.95">0.95x<span class="agelabel">Male</span></div>
-            <div class="cell heat" data-value="1.07">1.07x<span class="agelabel">Female</span></div>
+            <div class="cell heat" data-value="0.90">0.90x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="1.02">1.02x<span class="agelabel">Female</span></div>
             <div class="lbl">36&ndash;45</div>
-            <div class="cell heat" data-value="0.97">0.97x<span class="agelabel">Male</span></div>
-            <div class="cell heat" data-value="1.09">1.09x<span class="agelabel">Female</span></div>
+            <div class="cell heat" data-value="1.12">1.12x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="1.26">1.26x<span class="agelabel">Female</span></div>
             <div class="lbl">46&ndash;60</div>
-            <div class="cell heat" data-value="1.14">1.14x<span class="agelabel">Male</span></div>
-            <div class="cell heat" data-value="1.28">1.28x<span class="agelabel">Female</span></div>
+            <div class="cell heat" data-value="0.90">0.90x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="1.02">1.02x<span class="agelabel">Female</span></div>
           </div>
         </div>
         <div class="heat-card">
@@ -684,22 +689,22 @@
           <div class="heatgrid">
             <div></div><div class="colhead">Male</div><div class="colhead">Female</div>
             <div class="lbl">18&ndash;25</div>
-            <div class="cell heat changed" data-value="0.67">0.67x<span class="agelabel">Male</span></div>
-            <div class="cell heat changed" data-value="0.75">0.75x<span class="agelabel">Female</span></div>
+            <div class="cell heat changed" data-value="0.82">0.82x<span class="agelabel">Male</span></div>
+            <div class="cell heat changed" data-value="0.92">0.92x<span class="agelabel">Female</span></div>
             <div class="lbl">26&ndash;35</div>
-            <div class="cell heat changed" data-value="0.95">0.95x<span class="agelabel">Male</span></div>
-            <div class="cell heat changed" data-value="1.07">1.07x<span class="agelabel">Female</span></div>
+            <div class="cell heat changed" data-value="0.90">0.90x<span class="agelabel">Male</span></div>
+            <div class="cell heat changed" data-value="1.02">1.02x<span class="agelabel">Female</span></div>
             <div class="lbl">36&ndash;45</div>
-            <div class="cell heat" data-value="0.97">0.97x<span class="agelabel">Male</span></div>
-            <div class="cell heat" data-value="1.09">1.09x<span class="agelabel">Female</span></div>
+            <div class="cell heat" data-value="1.12">1.12x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="1.26">1.26x<span class="agelabel">Female</span></div>
             <div class="lbl">46&ndash;60</div>
-            <div class="cell heat" data-value="1.14">1.14x<span class="agelabel">Male</span></div>
-            <div class="cell heat" data-value="1.28">1.28x<span class="agelabel">Female</span></div>
+            <div class="cell heat" data-value="0.90">0.90x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="1.02">1.02x<span class="agelabel">Female</span></div>
           </div>
         </div>
       </div>
       <div class="legend">
-        <span>0.6x</span><div class="bar"></div><span>1.45x</span>
+        <span>0.55x</span><div class="bar"></div><span>1.45x</span>
       </div>
     </section>
 
@@ -719,16 +724,17 @@
       <div class="caveats">
         <strong>Reading this responsibly</strong>
         <ul>
-          <li><strong>BEI is a proxy, not ROAS.</strong> It's the closest thing Wave 2 has to a purchase-propensity signal (favourite brand %, recommend %, willingness to pay premium), but it's brand sentiment, not measured media efficiency.</li>
-          <li><strong>The combined grid assumes independence.</strong> Age and gender multipliers are multiplied together because the tracker reports them as separate marginals &mdash; there's no actual "Female 18&ndash;25" BEI cell in the data.</li>
-          <li><strong>The future-demand modifier is currently set to +0%.</strong> The toggle spans the 18&ndash;25 and 26&ndash;35 bands &mdash; the Brand Blueprint names attracting younger consumers as essential for sustainable growth, and 26&ndash;35 is the stated core target today &mdash; but no uplift is applied in this cut, so raw and adjusted figures are identical.</li>
-          <li><strong>Household income isn't in this grid.</strong> Wave 2 also reports BEI by income (High 5.0 / Medium 4.4 / Low 3.4) &mdash; adding it as a third dimension would sharpen this further, but could pull the 46&ndash;60/Female weighting up or down depending on how income correlates with that age band, which the tracker doesn't show directly.</li>
+          <li><strong>Updated to Wave 3.</strong> In Wave 2, 46&ndash;60 led (BEI 5.3). In Wave 3, 36&ndash;45 leads (5.2), 18&ndash;25 rose from 3.1 to 3.8, and 46&ndash;60 fell to 4.2. The top cell is now 36&ndash;45 Female (1.26x).</li>
+          <li><strong>BEI is a proxy, not ROAS.</strong> It&rsquo;s the closest thing the tracker has to a purchase-propensity signal (favourite brand %, recommend %, willingness to pay premium), but it&rsquo;s brand sentiment, not measured media efficiency.</li>
+          <li><strong>The combined grid assumes independence.</strong> Age and gender multipliers are multiplied together because the tracker reports them as separate marginals &mdash; there&rsquo;s no actual "Female 36&ndash;45" BEI cell in the data.</li>
+          <li><strong>The future-demand modifier is currently set to +0%.</strong> The toggle spans the 18&ndash;25 and 26&ndash;35 bands, but no uplift is applied in this cut, so raw and adjusted figures are identical.</li>
+          <li><strong>Household income isn&rsquo;t in this grid.</strong> Wave 3 reports BEI by income (High 5.1 / Medium 4.3 / Low 4.0); the gap is narrower than in Wave 2.</li>
         </ul>
       </div>
     </section>
 
     <footer>
-      Source: T&amp;G Brand Health Tracker Wave 2, Viet Nam (NIQ, fielded 17&ndash;29 June 2026) &middot; ENVY&trade; Brand Blueprint, July 2025 &middot; Multipliers are MediaCo derivation, not figures published by NIQ or T&amp;G.
+      Source: T&amp;G Brand Health Tracker Wave 3, Viet Nam (NIQ, Nov 2026; report 11 Dec 2026) &middot; ENVY&trade; Brand Blueprint, July 2025 &middot; Multipliers are MediaCo derivation, not figures published by NIQ or T&amp;G.
     </footer>
   </div>
 
@@ -750,7 +756,8 @@
         Distinctiveness 96% &mdash; highest of three markets.<br>
         Sweet Treat index: 136 (ENVY Stretch space). Special Time to Celebrate index: 67 (ENVY Primary space).<br>
         Creative framing priority: Sweet Treat occasion over Special Time to Celebrate occasion.<br>
-        Market priority: 2 of 3.
+        Household penetration 14.6% (NIQ Wave 2), FY27 target 15.0% (Thailand FY27 calendar).<br>
+        Market priority: 2 of 4.
         <span class="formula">multiplier = segment BEI &divide; total BEI (3.3)</span>
       </div>
     </section>
@@ -825,7 +832,7 @@
         </div>
       </div>
       <div class="legend">
-        <span>0.6x</span><div class="bar"></div><span>1.45x</span>
+        <span>0.55x</span><div class="bar"></div><span>1.45x</span>
       </div>
     </section>
 
@@ -876,7 +883,8 @@
         <strong>Not a measured ROAS model.</strong> Multiplier = segment BEI &divide; total BEI (Taiwan-specific). Figures subject to change on Taiwan's final (non-preliminary) report.<br>
         Total BEI 2.5 &mdash; softest of three markets. Distinctiveness 57% (vs 90&ndash;96% Vietnam/Thailand).<br>
         Special Time to Celebrate index: 58. Sweet Treat index: 92. Everyday Health index: 119&ndash;132.<br>
-        Market priority: 3 of 3. Most experimental.
+        Household penetration 12.5% (NIQ household study, Jul 2026), FY27 target 15.5%. Only about 3% of non-buyers converted between NIQ waves, so the FY27 sampling programme carries the target.<br>
+        Market priority: 3 of 4. Most experimental.
         <span class="formula">multiplier = segment BEI &divide; total BEI (2.5)</span>
       </div>
     </section>
@@ -951,7 +959,7 @@
         </div>
       </div>
       <div class="legend">
-        <span>0.6x</span><div class="bar"></div><span>1.45x</span>
+        <span>0.55x</span><div class="bar"></div><span>1.45x</span>
       </div>
     </section>
 
@@ -973,7 +981,7 @@
         <ul>
           <li><strong>This tab is Preliminary (V1).</strong> Taiwan's Wave 2 report is dated 25 Aug 2026 and marked preliminary on its cover.</li>
           <li><strong>26&ndash;35 is unusually dominant here.</strong> At BEI 3.3 against a total of just 2.5, it's Taiwan's only strong segment (26&ndash;35 Female indexes at 1.43x, the single highest multiplier in this dataset, even with the future-demand modifier currently at +0%). Every other age band sits at the same 2.2 BEI, which is why 18&ndash;25, 36&ndash;45 and 46&ndash;60 all carry identical age multipliers.</li>
-          <li><strong>Taiwan's own brand signal is the weakest of the three markets.</strong> Distinctiveness at 57%, vs. Vietnam (90%) and Thailand (96%).</li>
+          <li><strong>Taiwan's own brand signal is the weakest of the four markets.</strong> Distinctiveness at 57%, vs. Vietnam (90%) and Thailand (96%).</li>
           <li><strong>BEI is a proxy, not ROAS.</strong> This is brand sentiment, not measured media efficiency, and the combined grid assumes age and gender act independently since the tracker only reports them as separate marginals.</li>
         </ul>
       </div>
@@ -984,9 +992,261 @@
     </footer>
   </div>
 
+  <!-- ================= HONG KONG ================= -->
+  <div class="market-panel" id="panel-hongkong" role="tabpanel" hidden>
+
+    <section>
+      <h2>Market signal &mdash; Hong Kong</h2>
+      <p class="section-note">Wave 2 Brand Health Tracker and Household Penetration Study (NIQ, July 2026; report 10 Aug 2026). Not in the 2025 concept test.</p>
+      <div class="stat-row">
+        <div class="stat-chip">Total awareness<b>57%</b></div>
+        <div class="stat-chip">Consideration<b>48%</b></div>
+        <div class="stat-chip">Trial (P12M)<b>44%</b></div>
+        <div class="stat-chip">Household pen.<b>28.4%</b></div>
+        <div class="stat-chip highlight">Total BEI (W2)<b>2.6</b></div>
+      </div>
+      <div class="callout">
+        <strong>Not a measured ROAS model.</strong> Multiplier = segment BEI &divide; total BEI (Hong Kong-specific). HK FMCG norm: strong BEI &ge; 2.6.<br>
+        ENVY leads the category on BEI (2.6) and funnel conversion. Rockit is close behind (BEI 2.4, awareness 55% against ENVY&rsquo;s 57%).<br>
+        Household penetration 28.4% against 86.5% for apples. FY27 targets: penetration 30.0%, awareness 65%, BEI 2.8 (Hong Kong FY27 calendar).<br>
+        NIQ priorities: build awareness, win with 26&ndash;35 and affluent households, convert competitor buyers through sampling and retail activation.<br>
+        Market priority: not ranked against the Kantar markets (no demand-space index).
+        <span class="formula">multiplier = segment BEI &divide; total BEI (2.6)</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Marginal multipliers</h2>
+      <p class="section-note">The two dimensions the tracker measures independently. Base 1x = total population BEI of 2.6.</p>
+      <div class="marginals">
+        <table>
+          <caption>By age</caption>
+          <thead><tr><th>Age band</th><th class="num">BEI</th><th class="num">Multiplier</th></tr></thead>
+          <tbody>
+            <tr><td>18&ndash;25</td><td class="num">1.7</td><td class="num">0.65x</td></tr>
+            <tr><td>26&ndash;35</td><td class="num">2.9</td><td class="num">1.12x</td></tr>
+            <tr><td>36&ndash;45</td><td class="num">3.3</td><td class="num">1.27x</td></tr>
+            <tr><td>46&ndash;60</td><td class="num">2.4</td><td class="num">0.92x</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>By gender</caption>
+          <thead><tr><th>Gender</th><th class="num">BEI</th><th class="num">Multiplier</th></tr></thead>
+          <tbody>
+            <tr><td>Male</td><td class="num">2.3</td><td class="num">0.88x</td></tr>
+            <tr><td>Female</td><td class="num">2.8</td><td class="num">1.08x</td></tr>
+            <tr><td style="color:var(--ink-muted);font-size:.82rem;">Total (base)</td><td class="num" style="color:var(--ink-muted);">2.6</td><td class="num" style="color:var(--ink-muted);">1.00x</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Combined age &times; gender multiplier</h2>
+      <p class="section-note">Age &times; gender indices multiplied together &mdash; the tracker doesn&rsquo;t cross-tab these two dimensions, so this assumes independence rather than reading it off a measured cell. The dashed outline marks the future-demand modifier&rsquo;s target cohort (18&ndash;35) &mdash; currently set to +0%, so these cells match the raw grid.</p>
+      <div class="heat-wrap">
+        <div class="heat-card">
+          <h3>Raw, BEI-derived</h3>
+          <p class="sub">Before any strategic adjustment</p>
+          <div class="heatgrid">
+            <div></div><div class="colhead">Male</div><div class="colhead">Female</div>
+            <div class="lbl">18&ndash;25</div>
+            <div class="cell heat" data-value="0.57">0.57x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="0.70">0.70x<span class="agelabel">Female</span></div>
+            <div class="lbl">26&ndash;35</div>
+            <div class="cell heat" data-value="0.99">0.99x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="1.21">1.21x<span class="agelabel">Female</span></div>
+            <div class="lbl">36&ndash;45</div>
+            <div class="cell heat" data-value="1.12">1.12x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="1.37">1.37x<span class="agelabel">Female</span></div>
+            <div class="lbl">46&ndash;60</div>
+            <div class="cell heat" data-value="0.81">0.81x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="0.99">0.99x<span class="agelabel">Female</span></div>
+          </div>
+        </div>
+        <div class="heat-card">
+          <h3>Future-demand adjusted (+0%)</h3>
+          <p class="sub">Modifier target: 18&ndash;35 &mdash; no uplift currently applied</p>
+          <div class="heatgrid">
+            <div></div><div class="colhead">Male</div><div class="colhead">Female</div>
+            <div class="lbl">18&ndash;25</div>
+            <div class="cell heat changed" data-value="0.57">0.57x<span class="agelabel">Male</span></div>
+            <div class="cell heat changed" data-value="0.70">0.70x<span class="agelabel">Female</span></div>
+            <div class="lbl">26&ndash;35</div>
+            <div class="cell heat changed" data-value="0.99">0.99x<span class="agelabel">Male</span></div>
+            <div class="cell heat changed" data-value="1.21">1.21x<span class="agelabel">Female</span></div>
+            <div class="lbl">36&ndash;45</div>
+            <div class="cell heat" data-value="1.12">1.12x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="1.37">1.37x<span class="agelabel">Female</span></div>
+            <div class="lbl">46&ndash;60</div>
+            <div class="cell heat" data-value="0.81">0.81x<span class="agelabel">Male</span></div>
+            <div class="cell heat" data-value="0.99">0.99x<span class="agelabel">Female</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span>0.55x</span><div class="bar"></div><span>1.45x</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Final spend-weighting, by segment</h2>
+      <p class="section-note">Adjusted multipliers, ranked. This is what a budget split would key off.</p>
+      <div class="chart-card">
+        <svg id="chart-hongkong" class="market-chart" viewBox="0 0 860 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bar chart of final adjusted ROAS multipliers by age and gender segment, Hong Kong"></svg>
+        <div class="chart-legend">
+          <span><span class="swatch" style="background:var(--male)"></span>Male</span>
+          <span><span class="swatch" style="background:var(--female)"></span>Female</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="caveats">
+        <strong>Reading this responsibly</strong>
+        <ul>
+          <li><strong>36&ndash;45 and affluent households lead.</strong> 36&ndash;45 BEI 3.3 and high income 4.0 are both significantly above total; 18&ndash;25 (1.7) and low income (1.6) are significantly below. 36&ndash;45 Female (1.37x) is the highest cell in this dataset.</li>
+          <li><strong>18&ndash;25 is where Rockit leads.</strong> Rockit&rsquo;s 18&ndash;25 BEI is 2.2 against ENVY&rsquo;s 1.7. NIQ flags younger recruitment as essential for future growth, but on volume &times; propensity it stays a secondary layer.</li>
+          <li><strong>No demand-space data.</strong> Kantar/T&amp;G did not cover Hong Kong, so occasion-led targeting borrows the regional pattern and the FY27 calendar (CNY, NZ season, MAF, US season).</li>
+          <li><strong>BEI is a proxy, not ROAS, and the combined grid assumes independence.</strong> The tracker reports age and gender as separate marginals.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Source: T&amp;G Brand Health Tracker Wave 2, Hong Kong (NIQ, July 2026; report 10 Aug 2026) &middot; Hong Kong FY27 Sales and Marketing Activity Calendar &middot; Multipliers are MediaCo&rsquo;s own derivation, not figures published by NIQ or T&amp;G.
+    </footer>
+  </div>
+
+  <section id="penetration-frequency">
+    <h2>FY27 penetration and frequency targeting</h2>
+    <p class="section-note">How the multipliers above turn into FY27 buying. Penetration figures: NIQ household studies (Vietnam Wave 3, Nov 2026; Taiwan and Hong Kong Wave 2; Thailand Wave 2). Targets: T&amp;G FY27 market calendars and sales plans. Reach needed assumes 20% of reached non-buying households try ENVY in-year.</p>
+    <div class="snapshot-wrap overflow-x">
+      <table>
+        <caption>Household penetration gap and frequency plan, by market</caption>
+        <thead><tr><th>Market</th><th class="num">ENVY HH penetration (now &rarr; FY27)</th><th class="num">Apple category penetration</th><th class="num">New buying HH needed</th><th class="num">HH reach needed</th><th>Frequency plan</th></tr></thead>
+        <tbody>
+          <tr class="in-scope"><td>Vietnam</td><td class="num">20.5% &rarr; 29.0%</td><td class="num">81%</td><td class="num">~437,000</td><td class="num">70.2%</td><td style="min-width:260px;">High frequency. Option C: 60% of prospecting impressions moved to sequential retargeting, about 6.6 exposures a month per reached person. Cap at about 50% if the Wave 3 read was fielded in November.</td></tr>
+          <tr class="in-scope"><td>Thailand</td><td class="num">14.6% &rarr; 15.0%</td><td class="num">75%</td><td class="num">~20,000</td><td class="num">~3.3%</td><td style="min-width:260px;">Not modelled. Small gap: weight to frequency within a tight reach. 5&ndash;8 exposures a month per the Nielsen curve.</td></tr>
+          <tr class="in-scope"><td>Taiwan</td><td class="num">12.5% &rarr; 15.5%</td><td class="num">83%</td><td class="num">~295,000</td><td class="num">21.3%</td><td style="min-width:260px;">Moderate frequency. About 40&ndash;45% weighting, about 4.5 a month. Option C cuts reach too far for a market still building awareness.</td></tr>
+          <tr class="in-scope"><td>Hong Kong</td><td class="num">28.4% &rarr; 30.0%</td><td class="num">86.5%</td><td class="num">~32,000</td><td class="num">~13.8%</td><td style="min-width:260px;">Not modelled. Small gap: weight to frequency within a tight reach. 5&ndash;8 exposures a month per the Nielsen curve, led by Wellcome, ParknShop and Freco retail media.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <span class="formula" style="display:block;margin:10px 0 18px;font-family:var(--mono,monospace);font-size:.82rem;color:var(--ink-muted);">HH reach needed = (target &minus; current penetration) &divide; ((category &minus; current penetration) &times; 20% trial)</span>
+
+    <div class="callout">
+      <strong>Three audience tiers, in buying order.</strong><br>
+      1. Conquest: apple-category buyers who don&rsquo;t buy ENVY. This is where new households come from. Use the age &times; gender weights above, and the conquest keyword lists below.<br>
+      2. Sequential retargeting: people already served prospecting ads, held to a monthly frequency cap. The Nielsen DBE study shows awareness and intent lift rising with exposures, which is why the frequency plan above moves impressions here.<br>
+      3. Existing ENVY buyers: lift buying frequency and brand-used-most-often through retailer media. Current users to brand used most often: Vietnam 60% &rarr; 41%, Hong Kong 39% &rarr; 21%, Taiwan 37% &rarr; 18%.
+    </div>
+
+    <h3 style="margin:22px 0 4px;">Conquest keyword lists</h3>
+    <p class="section-note">Competitor brand names from each market&rsquo;s NIQ tracker, in the local language. Hong Kong and Taiwan in Traditional Chinese; Hong Kong mixed with English. Paste into a Custom Intent audience.</p>
+    <div class="copy-grid">
+        <div class="copy-block">
+          <div class="copy-label">Vietnam &mdash; conquest keywords (20)</div>
+          <pre class="copy-pre">táo Rockit
+táo Mr Apple
+táo Jazz
+táo Pink Lady
+táo Juliet
+táo Dazzle
+táo Koru
+táo Ambrosia
+táo Posy
+táo Breeze
+táo Cosmic Crisp
+táo New Zealand
+táo Mỹ
+táo nhập khẩu giá bao nhiêu
+so sánh các loại táo
+loại táo nào ngon nhất
+táo giòn ngọt nhất
+táo nào ngọt nhất
+mua táo nhập khẩu ở đâu
+táo cao cấp loại nào ngon</pre>
+          <p class="section-note" style="margin:6px 0 0;font-size:.78rem;">NIQ Wave 3 competitor set: Rockit, Mr Apple, JAZZ, Pink Lady, Juliet, Dazzle, Koru, Ambrosia, Posy, Breeze, Cosmic Crisp.</p>
+        </div>
+        <div class="copy-block">
+          <div class="copy-label">Thailand &mdash; conquest keywords (20)</div>
+          <pre class="copy-pre">แอปเปิ้ลวอชิงตัน
+แอปเปิ้ล Pink Lady
+แอปเปิ้ล Jazz
+แอปเปิ้ล Mr Apple
+แอปเปิ้ล Rockit
+แอปเปิ้ล Dazzle
+แอปเปิ้ล Cosmic Crisp
+แอปเปิ้ล Ambrosia
+แอปเปิ้ลฟูจิ
+แอปเปิ้ลญี่ปุ่น
+แอปเปิ้ลนิวซีแลนด์
+แอปเปิ้ลพันธุ์ไหนอร่อย
+แอปเปิ้ลพันธุ์ไหนหวานที่สุด
+แอปเปิ้ลกรอบที่สุด
+เปรียบเทียบพันธุ์แอปเปิ้ล
+แอปเปิ้ลนำเข้าราคา
+แอปเปิ้ลพรีเมียมยี่ห้อไหนดี
+ซื้อแอปเปิ้ลนำเข้าที่ไหน
+แอปเปิ้ลแดง
+แอปเปิ้ลเขียว</pre>
+          <p class="section-note" style="margin:6px 0 0;font-size:.78rem;">NIQ Wave 2 competitor set: Washington, Pink Lady, JAZZ, Mr Apple, Rockit, Dazzle, Cosmic Crisp, Ambrosia; Fuji (Japan) also heavily cross-purchased.</p>
+        </div>
+        <div class="copy-block">
+          <div class="copy-label">Taiwan &mdash; conquest keywords (20)</div>
+          <pre class="copy-pre">青森蘋果
+日本青森蘋果
+Rockit蘋果
+Ambrosia蘋果
+Dazzle蘋果
+富士蘋果
+日本蘋果
+紐西蘭蘋果
+美國蘋果
+蘋果品種比較
+哪種蘋果最好吃
+最甜的蘋果
+最脆的蘋果
+進口蘋果價格
+蘋果推薦
+蜜蘋果
+蘋果禮盒推薦
+好市多蘋果
+全聯蘋果
+高級蘋果品牌</pre>
+          <p class="section-note" style="margin:6px 0 0;font-size:.78rem;">NIQ Wave 2 competitor set: Aomori premium, Rockit, Ambrosia, Dazzle.</p>
+        </div>
+        <div class="copy-block">
+          <div class="copy-label">Hong Kong &mdash; conquest keywords (20)</div>
+          <pre class="copy-pre">Rockit蘋果
+Rockit apple
+Jazz蘋果
+Dazzle蘋果
+Posy蘋果
+Sassy蘋果
+Ouri蘋果
+Miranda蘋果
+Ambrosia蘋果
+Sonya蘋果
+蘋果品種比較
+邊隻蘋果最好食
+最甜蘋果
+最脆蘋果
+紐西蘭蘋果
+日本蘋果
+best apple brand Hong Kong
+apple varieties
+sweetest apple
+imported apples Hong Kong</pre>
+          <p class="section-note" style="margin:6px 0 0;font-size:.78rem;">NIQ Wave 2 competitor set: Rockit, Ouri, Sassy, Dazzle, JAZZ, Posy, Ambrosia, Miranda, Sonya.</p>
+        </div>
+    </div>
+  </section>
+
   <section id="dv360-targeting">
     <h2>DV360 audience targeting &mdash; by market</h2>
-    <p class="section-note">ENVY only. 10 avatars per market, ranked by purchase propensity &times; volume. Off-the-shelf In-Market/Affinity category IDs: MediaCo account taxonomy. Plus Custom Affinity/Intent keyword list and Custom URL audience list per avatar. Keyword lists are in-market language, translated from this research's stated need-states. </p>
+    <p class="section-note">ENVY only. Four markets, 10 avatars each, ranked by purchase propensity &times; volume. Off-the-shelf In-Market/Affinity category IDs: MediaCo account taxonomy. Plus Custom Affinity/Intent keyword list and Custom URL audience list per avatar. Keyword lists are in-market language, translated from this research's stated need-states. </p>
 
       <details class="market-acc">
         <summary>
@@ -994,7 +1254,7 @@
           <span class="market-acc-sub">10 avatars, ranked by commercial priority</span>
         </summary>
         <div class="market-acc-body">
-          <p class="section-note" style="margin-bottom:18px;">10 avatars ranked by purchase propensity &times; volume. Source: Vietnam Wave 2 BEI data, Kantar/T&amp;G demand-space indices.</p>
+          <p class="section-note" style="margin-bottom:18px;">10 avatars ranked by purchase propensity &times; volume. Source: Vietnam Wave 3 BEI data (NIQ, Nov 2026), Kantar/T&amp;G demand-space indices.</p>
           
         <details class="avatar-acc">
           <summary>
@@ -1002,7 +1262,7 @@
             <span class="avatar-name">Premium Self-Treat Snackers</span>
           </summary>
           <div class="avatar-body">
-            <p class="avatar-rationale">Highest-propensity segment, all three markets. Strongest BEI age/gender cell: 26&ndash;35 Female. 26&ndash;35 Female multiplier: 1.07x (highest cell, Vietnam).</p>
+            <p class="avatar-rationale">Highest-propensity segment across markets. Core target 26&ndash;35. Wave 3: 26&ndash;35 Female multiplier 1.02x; the strongest cell is now 36&ndash;45 Female (1.26x).</p>
             <div class="ot-grid">
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4646089</span><span>Food &amp; Drink&gt;Food&gt;Baked Goods</span></li></ul></div>
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4517329</span><span>Food &amp; Dining&gt;Foodies</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
@@ -1185,7 +1445,7 @@ afamily.vn/nuoi-day-con</pre>
             <span class="avatar-name">Premium &amp; Branded Grocery Shoppers</span>
           </summary>
           <div class="avatar-body">
-            <p class="avatar-rationale">Branded/premium fruit purchase rate: 42&ndash;63% across ENVY&rsquo;s demand spaces. Purchase Intent 100%. Brand Fit 100% (Vietnam Wave 2).</p>
+            <p class="avatar-rationale">Branded/premium fruit purchase rate: 42&ndash;63% across ENVY&rsquo;s demand spaces. Purchase Intent 100%, Brand Fit 100% (2025 concept test). High-income BEI 5.1 (Wave 3).</p>
             <div class="ot-grid">
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4703329</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery&gt;Grocery Delivery</span></li><li><span class="chip-id">1063126591</span><span>Food &amp; Drink&gt;Food</span></li></ul></div>
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4585129</span><span>Shoppers&gt;Shoppers by Store Type&gt;Grocery Shoppers</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
@@ -1246,7 +1506,7 @@ kenh14.vn/doi-song</pre>
             <span class="avatar-name">Young Urban Professionals (Solo Self-Treat)</span>
           </summary>
           <div class="avatar-body">
-            <p class="avatar-rationale">ENVY brand-proxy context: solo/intimate sharing. Targets younger urban singles/couples. Brand Fit 100% (Vietnam Wave 2).</p>
+            <p class="avatar-rationale">ENVY brand-proxy context: solo/intimate sharing. Targets younger urban singles/couples. 18&ndash;25 BEI rose from 3.1 to 3.8 between Waves 2 and 3.</p>
             <div class="ot-grid">
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4507009</span><span>Consumer Electronics&gt;Mobile Phones</span></li></ul></div>
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4569649</span><span>Technology&gt;Social Media Enthusiasts</span></li><li><span class="chip-id">4569889</span><span>Lifestyles &amp; Hobbies&gt;Business Professionals</span></li></ul></div>
@@ -1623,7 +1883,7 @@ afamily.vn/an-ngon</pre>
             <span class="avatar-name">Premium Self-Treat Snackers</span>
           </summary>
           <div class="avatar-body">
-            <p class="avatar-rationale">Highest-propensity segment, all three markets. Strongest BEI age/gender cell: 26&ndash;35 Female. Sweet Treat index: 136 (Thailand). Highest of three markets.</p>
+            <p class="avatar-rationale">Highest-propensity segment across markets. Strongest BEI age/gender cell: 26&ndash;35 Female. Sweet Treat index: 136 (Thailand). Highest of the Kantar markets.</p>
             <div class="ot-grid">
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4646089</span><span>Food &amp; Drink&gt;Food&gt;Baked Goods</span></li></ul></div>
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4517329</span><span>Food &amp; Dining&gt;Foodies</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
@@ -2427,7 +2687,7 @@ star.ettoday.net</pre>
             <span class="avatar-name">Premium Self-Treat Snackers</span>
           </summary>
           <div class="avatar-body">
-            <p class="avatar-rationale">Highest-propensity segment, all three markets. Strongest BEI age/gender cell: 26&ndash;35 Female. 26&ndash;35 Female multiplier: 1.43x (highest cell in dataset, Taiwan).</p>
+            <p class="avatar-rationale">Highest-propensity segment across markets. Strongest BEI age/gender cell: 26&ndash;35 Female. 26&ndash;35 Female multiplier: 1.43x (highest cell, Taiwan).</p>
             <div class="ot-grid">
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4646089</span><span>Food &amp; Drink&gt;Food&gt;Baked Goods</span></li></ul></div>
               <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4517329</span><span>Food &amp; Dining&gt;Foodies</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
@@ -2850,11 +3110,631 @@ health.ettoday.net</pre>
         </details>
         </div>
       </details>
+
+      <details class="market-acc">
+        <summary>
+          <span class="market-acc-name">Hong Kong</span>
+          <span class="market-acc-sub">10 avatars, ranked by commercial priority</span>
+        </summary>
+        <div class="market-acc-body">
+          <p class="section-note" style="margin-bottom:18px;">10 avatars ranked by purchase propensity &times; volume. Source: Hong Kong Wave 2 BEI data (NIQ, July 2026) and the Hong Kong FY27 calendar. No Kantar demand-space index for Hong Kong. Keywords in Traditional Chinese and English.</p>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">1</span>
+            <span class="avatar-name">Affluent Premium Grocery Shoppers</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">High-income households have ENVY&rsquo;s strongest equity in Hong Kong: BEI 4.0 against 1.6 for low income (NIQ Wave 2). Wellcome carries 56% of the FY27 volume target, ParknShop 23%, Freco (Aeon, Yata) 21%.</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4703329</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery&gt;Grocery Delivery</span></li><li><span class="chip-id">1063126591</span><span>Food &amp; Drink&gt;Food</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4585129</span><span>Shoppers&gt;Shoppers by Store Type&gt;Grocery Shoppers</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">高級超市
+進口生果
+優質蘋果
+紐西蘭蘋果
+蘋果價錢
+超市生果推介
+惠康網購
+百佳網購
+一田超市
+Aeon超市
+city&#39;super生果
+高質生果送貨
+生果禮盒
+有機生果
+premium apples Hong Kong
+imported fruit Hong Kong
+best supermarket fruit HK
+Wellcome online
+PARKnSHOP online
+ENVY apple</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">wellcome.com.hk
+pns.hk
+yata.hk
+aeonstores.com.hk
+online.citysuper.com.hk
+scmp.com
+thestandard.com.hk
+hk01.com
+foodpanda.hk
+openrice.com
+hk.news.yahoo.com
+timeout.com/hong-kong
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+bowtie.com.hk
+consumer.org.hk
+localiiz.com
+greenqueen.com.hk
+littlestepsasia.com/hong-kong</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">2</span>
+            <span class="avatar-name">Premium Self-Treat Snackers</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Core target 26&ndash;35 (BEI 2.9) and women (BEI 2.8). NIQ: double down on 26&ndash;35 as the centre of media and activation. 26&ndash;35 Female multiplier: 1.21x.</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4646089</span><span>Food &amp; Drink&gt;Food&gt;Baked Goods</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4517329</span><span>Food &amp; Dining&gt;Foodies</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">ENVY蘋果
+Envy apple
+爽脆蘋果
+甜蘋果推介
+健康小食
+低卡零食
+下午茶小食
+犒賞自己
+辦公室零食
+生果小食
+蘋果食譜
+蘋果甜品
+無罪惡感甜品
+健康甜品
+邊度買好食蘋果
+healthy snacks HK
+crisp sweet apple
+guilt-free dessert
+afternoon snack ideas
+treat yourself snacks</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">hk01.com
+openrice.com
+hk.news.yahoo.com
+timeout.com/hong-kong
+bowtie.com.hk
+localiiz.com
+wellcome.com.hk
+pns.hk
+yata.hk
+aeonstores.com.hk
+online.citysuper.com.hk
+foodpanda.hk
+scmp.com
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+consumer.org.hk
+greenqueen.com.hk
+littlestepsasia.com/hong-kong</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">3</span>
+            <span class="avatar-name">Established Family Premium Buyers (36&ndash;45)</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Highest-equity age band: 36&ndash;45 BEI 3.3, significantly above total (NIQ Wave 2). 36&ndash;45 Female multiplier: 1.37x, the highest cell in this dataset.</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4703329</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery&gt;Grocery Delivery</span></li><li><span class="chip-id">1063126591</span><span>Food &amp; Drink&gt;Food</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4512169</span><span>Lifestyles &amp; Hobbies&gt;Family-Focused</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">家庭生果
+屋企生果
+一家人健康飲食
+每週超市買餸
+生果營養
+高質生果
+紐西蘭蘋果價錢
+蘋果營養
+每日一個蘋果
+健康早餐生果
+生果邊隻好
+進口蘋果推介
+超市優惠
+生果禮籃
+family groceries HK
+weekly grocery delivery
+premium fruit for family
+apple nutrition
+healthy family meals
+fresh fruit delivery HK</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">wellcome.com.hk
+pns.hk
+aeonstores.com.hk
+yata.hk
+hk01.com
+hk.news.yahoo.com
+consumer.org.hk
+bowtie.com.hk
+online.citysuper.com.hk
+foodpanda.hk
+openrice.com
+timeout.com/hong-kong
+scmp.com
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+localiiz.com
+greenqueen.com.hk
+littlestepsasia.com/hong-kong</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">4</span>
+            <span class="avatar-name">Premium Apple Buyers of Other Brands (Conquest)</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Buyers of competing brands are more likely to also buy ENVY; NIQ recommends converting them through sampling and retail activation. Rockit is the closest challenger (BEI 2.4, awareness at near parity).</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4703329</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery&gt;Grocery Delivery</span></li><li><span class="chip-id">1063126591</span><span>Food &amp; Drink&gt;Food</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4585129</span><span>Shoppers&gt;Shoppers by Store Type&gt;Grocery Shoppers</span></li><li><span class="chip-id">4517329</span><span>Food &amp; Dining&gt;Foodies</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">Rockit蘋果
+Rockit apple
+Jazz蘋果
+Dazzle蘋果
+Posy蘋果
+Sassy蘋果
+Ouri蘋果
+Miranda蘋果
+Ambrosia蘋果
+Sonya蘋果
+蘋果品種比較
+邊隻蘋果最好食
+最甜蘋果
+最脆蘋果
+紐西蘭蘋果品種
+蘋果推介2027
+best apple brand
+apple varieties compared
+sweetest apple
+crunchiest apple</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">wellcome.com.hk
+pns.hk
+yata.hk
+aeonstores.com.hk
+online.citysuper.com.hk
+consumer.org.hk
+hk01.com
+hk.news.yahoo.com
+foodpanda.hk
+openrice.com
+timeout.com/hong-kong
+scmp.com
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+bowtie.com.hk
+localiiz.com
+greenqueen.com.hk
+littlestepsasia.com/hong-kong</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">5</span>
+            <span class="avatar-name">Premium Online Grocery &amp; Delivery Shoppers</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Channel signal: supermarket e-shops and quick commerce. Wellcome, ParknShop, Aeon and Yata all sell online in Hong Kong.</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4703329</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery&gt;Grocery Delivery</span></li><li><span class="chip-id">1063126594</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4517569</span><span>Shoppers&gt;Shopping Enthusiasts</span></li><li><span class="chip-id">4569529</span><span>Technology&gt;Mobile Enthusiasts</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">網購生果
+生果送貨
+超市送貨
+網上超市
+即日送貨超市
+惠康網店
+百佳eShop
+foodpanda超市
+pandamart
+生果外賣
+超市優惠碼
+網購優惠
+新鮮生果網購
+生果訂購
+online grocery Hong Kong
+fruit delivery Hong Kong
+same day grocery delivery
+supermarket promo code
+order fresh fruit online
+grocery app HK</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">wellcome.com.hk
+pns.hk
+foodpanda.hk
+aeonstores.com.hk
+yata.hk
+online.citysuper.com.hk
+hongkongcheapo.com
+localiiz.com
+openrice.com
+hk01.com
+hk.news.yahoo.com
+timeout.com/hong-kong
+scmp.com
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+bowtie.com.hk
+consumer.org.hk
+greenqueen.com.hk</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">6</span>
+            <span class="avatar-name">Festive &amp; Gift Buyers (CNY, Mid-Autumn)</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">FY27 calendar: CNY gift box launch and lai see GWP (Jan&ndash;Feb), MAF promotion (Aug&ndash;Sep), US season launch (Dec). Seasonal volume layer.</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4558009</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning</span></li><li><span class="chip-id">4558969</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning&gt;Event Planning Services</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4584169</span><span>Lifestyles &amp; Hobbies&gt;Frequently Attends Live Events</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">新年生果禮盒
+賀年禮籃
+過年送禮
+利是封
+中秋禮盒
+中秋送禮
+生果禮籃
+探病生果
+高級生果禮盒
+新年生果
+團年飯生果
+送禮蘋果
+節日禮品
+公司送禮
+CNY gift box
+Chinese New Year hamper
+Mid-Autumn gift
+fruit hamper Hong Kong
+premium fruit gift
+festive gift ideas</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">wellcome.com.hk
+pns.hk
+yata.hk
+online.citysuper.com.hk
+aeonstores.com.hk
+hk01.com
+hk.news.yahoo.com
+timeout.com/hong-kong
+foodpanda.hk
+openrice.com
+scmp.com
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+bowtie.com.hk
+consumer.org.hk
+localiiz.com
+greenqueen.com.hk
+littlestepsasia.com/hong-kong</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">7</span>
+            <span class="avatar-name">Health &amp; Wellness-Conscious Professionals</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Health demand spaces are 54% of fruit occasions across the Kantar markets. Hong Kong is not in the Kantar study, so this avatar rests on regional evidence only.</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4710169</span><span>Home &amp; Garden&gt;Water Purifiers</span></li><li><span class="chip-id">4563169</span><span>Sports &amp; Fitness&gt;Fitness Products &amp; Services</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4706569</span><span>Food &amp; Dining&gt;Prefers Organic Food</span></li><li><span class="chip-id">4511329</span><span>Sports &amp; Fitness&gt;Health &amp; Fitness Buffs</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">健康飲食
+營養師推介
+高纖生果
+低糖生果
+減肥生果
+健康零食
+蘋果功效
+蘋果卡路里
+每日生果份量
+抗氧化食物
+均衡飲食
+控制體重飲食
+腸道健康
+辦公室健康小食
+healthy eating Hong Kong
+high fibre fruit
+low sugar snacks
+apple benefits
+nutritionist tips
+healthy office snacks</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">hk01.com
+bowtie.com.hk
+hk.news.yahoo.com
+consumer.org.hk
+greenqueen.com.hk
+scmp.com
+wellcome.com.hk
+pns.hk
+yata.hk
+aeonstores.com.hk
+online.citysuper.com.hk
+foodpanda.hk
+openrice.com
+timeout.com/hong-kong
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+localiiz.com
+littlestepsasia.com/hong-kong</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">8</span>
+            <span class="avatar-name">Young Urban Professionals (18&ndash;25 Recruitment)</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Lowest-equity age band (BEI 1.7, significantly below total), where Rockit leads (BEI 2.2). NIQ: recruit younger consumers to protect future growth. Smaller, lower-propensity layer.</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4507009</span><span>Consumer Electronics&gt;Mobile Phones</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4569649</span><span>Technology&gt;Social Media Enthusiasts</span></li><li><span class="chip-id">4569889</span><span>Lifestyles &amp; Hobbies&gt;Business Professionals</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">返工小食
+一人食
+健康快餐
+便利店生果
+打卡甜品
+小食推介
+平價高質小食
+宿舍小食
+溫書小食
+生果杯
+自己獎勵自己
+cafe推介
+甜品推介
+減糖零食
+snacks for work
+healthy grab and go
+study snacks
+cafe recommendations HK
+dessert spots HK
+cheap healthy snacks</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">openrice.com
+timeout.com/hong-kong
+hk01.com
+hk.news.yahoo.com
+localiiz.com
+foodpanda.hk
+hongkongcheapo.com
+bowtie.com.hk
+wellcome.com.hk
+pns.hk
+yata.hk
+aeonstores.com.hk
+online.citysuper.com.hk
+scmp.com
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+consumer.org.hk
+greenqueen.com.hk</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">9</span>
+            <span class="avatar-name">Social-Entertaining Hosts</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Shared snacking and home entertaining. Smaller layer; no Hong Kong demand-space index available.</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4559089</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning&gt;Party Supplies</span></li><li><span class="chip-id">4703449</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery&gt;Restaurant Delivery &amp; Takeout</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4583569</span><span>Food &amp; Dining&gt;Frequently Dines Out</span></li><li><span class="chip-id">4517449</span><span>Lifestyles &amp; Hobbies&gt;Nightlife Enthusiasts</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">生果拼盤
+派對小食
+屋企聚會
+朋友聚餐
+自助餐小食
+生果串
+芝士拼盤
+野餐食物
+BBQ配菜
+打邊爐配料
+聚會甜品
+辦公室派對
+週末聚會
+簡單派對食物
+party food ideas HK
+fruit platter
+picnic food ideas
+cheese and fruit board
+house party snacks
+office party food</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">openrice.com
+timeout.com/hong-kong
+foodpanda.hk
+hk01.com
+localiiz.com
+hk.news.yahoo.com
+online.citysuper.com.hk
+wellcome.com.hk
+pns.hk
+yata.hk
+aeonstores.com.hk
+scmp.com
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+bowtie.com.hk
+consumer.org.hk
+greenqueen.com.hk
+littlestepsasia.com/hong-kong</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">10</span>
+            <span class="avatar-name">Family Grocery Shoppers (Kids&rsquo; Lunchboxes)</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Family basket-volume audience. Lower propensity for ENVY&rsquo;s own occasion. Reach layer.</p>
+            <div class="ot-grid">
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4532209</span><span>Baby &amp; Children's Products&gt;Infant &amp; Toddler Feeding&gt;Toddler Meals</span></li><li><span class="chip-id">4500169</span><span>Education&gt;Primary &amp; Secondary Schools (K-12)</span></li></ul></div>
+              <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4512169</span><span>Lifestyles &amp; Hobbies&gt;Family-Focused</span></li><li><span class="chip-id">4584529</span><span>Shoppers&gt;Shoppers by Store Type&gt;Superstore Shoppers</span></li></ul></div>
+            </div>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">小朋友生果
+小朋友健康小食
+飯盒生果
+小朋友午餐
+放學小食
+偏食小朋友
+小朋友營養
+兒童食譜
+親子食譜
+幼稚園小食
+生果切法
+家庭買餸清單
+開學準備
+小朋友零食
+kids lunchbox ideas
+healthy snacks for kids
+picky eater tips
+school snacks HK
+family meal planning
+fruit for toddlers</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+littlestepsasia.com/hong-kong
+hk01.com
+wellcome.com.hk
+pns.hk
+aeonstores.com.hk
+yata.hk
+online.citysuper.com.hk
+foodpanda.hk
+openrice.com
+hk.news.yahoo.com
+timeout.com/hong-kong
+scmp.com
+thestandard.com.hk
+bowtie.com.hk
+consumer.org.hk
+localiiz.com
+greenqueen.com.hk</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        </div>
+      </details>
   </section>
 
   <section id="demand-space-targeting">
     <h2>Demand-space targeting &mdash; by moment</h2>
-    <p class="section-note">ENVY only. Targeting built off the Kantar/T&amp;G demand-space table above, by moment rather than by persona. Off-the-shelf In-Market/Affinity category IDs: MediaCo account taxonomy. Plus Custom Affinity/Intent keyword list and Custom URL audience list per market.</p>
+    <p class="section-note">ENVY only. Targeting built off the Kantar/T&amp;G demand-space table above, by moment rather than by persona. Off-the-shelf In-Market/Affinity category IDs: MediaCo account taxonomy. Plus Custom Affinity/Intent keyword list and Custom URL audience list per market. Hong Kong has no Kantar index; its lists follow the closest Hong Kong avatar.</p>
     
       <details class="market-acc">
         <summary>
@@ -2862,7 +3742,7 @@ health.ettoday.net</pre>
           <span class="market-acc-sub">Primary demand space</span>
         </summary>
         <div class="market-acc-body">
-          <p class="section-note" style="margin-bottom:12px;">Regional average = 100. Vietnam highest of three markets, Taiwan lowest.</p>
+          <p class="section-note" style="margin-bottom:12px;">Regional average = 100. Vietnam highest of the three Kantar markets, Taiwan lowest.</p>
           <div class="ot-grid" style="margin-bottom:18px;">
             <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4558009</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning</span></li><li><span class="chip-id">4558969</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning&gt;Event Planning Services</span></li></ul></div>
             <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4584169</span><span>Lifestyles &amp; Hobbies&gt;Frequently Attends Live Events</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
@@ -3039,6 +3919,63 @@ health.ettoday.net</pre>
             </div>
           </div>
         </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">HK</span>
+            <span class="avatar-name">Hong Kong</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Index: not measured (Hong Kong is not in the Kantar study). Lists use the Festive &amp; Gift Buyers avatar, tied to the CNY and Mid-Autumn calendar moments.</p>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">新年生果禮盒
+賀年禮籃
+過年送禮
+利是封
+中秋禮盒
+中秋送禮
+生果禮籃
+探病生果
+高級生果禮盒
+新年生果
+團年飯生果
+送禮蘋果
+節日禮品
+公司送禮
+CNY gift box
+Chinese New Year hamper
+Mid-Autumn gift
+fruit hamper Hong Kong
+premium fruit gift
+festive gift ideas</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">wellcome.com.hk
+pns.hk
+yata.hk
+online.citysuper.com.hk
+aeonstores.com.hk
+hk01.com
+hk.news.yahoo.com
+timeout.com/hong-kong
+foodpanda.hk
+openrice.com
+scmp.com
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+bowtie.com.hk
+consumer.org.hk
+localiiz.com
+greenqueen.com.hk
+littlestepsasia.com/hong-kong</pre>
+              </div>
+            </div>
+          </div>
+        </details>
         </div>
       </details>
     
@@ -3048,7 +3985,7 @@ health.ettoday.net</pre>
           <span class="market-acc-sub">Stretch demand space</span>
         </summary>
         <div class="market-acc-body">
-          <p class="section-note" style="margin-bottom:12px;">Regional average = 100. Thailand highest of three markets.</p>
+          <p class="section-note" style="margin-bottom:12px;">Regional average = 100. Thailand highest of the three Kantar markets.</p>
           <div class="ot-grid" style="margin-bottom:18px;">
             <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4646089</span><span>Food &amp; Drink&gt;Food&gt;Baked Goods</span></li></ul></div>
             <div class="ot-block"><span class="ot-label">Off-the-shelf &mdash; Affinity</span><ul class="chip-list"><li><span class="chip-id">4517329</span><span>Food &amp; Dining&gt;Foodies</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
@@ -3221,6 +4158,63 @@ pxmart.com.tw
 carrefour.com.tw
 health.ettoday.net
 star.ettoday.net</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">HK</span>
+            <span class="avatar-name">Hong Kong</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Index: not measured (Hong Kong is not in the Kantar study). Lists use the Premium Self-Treat Snackers avatar (26&ndash;35 core target).</p>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">ENVY蘋果
+Envy apple
+爽脆蘋果
+甜蘋果推介
+健康小食
+低卡零食
+下午茶小食
+犒賞自己
+辦公室零食
+生果小食
+蘋果食譜
+蘋果甜品
+無罪惡感甜品
+健康甜品
+邊度買好食蘋果
+healthy snacks HK
+crisp sweet apple
+guilt-free dessert
+afternoon snack ideas
+treat yourself snacks</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">hk01.com
+openrice.com
+hk.news.yahoo.com
+timeout.com/hong-kong
+bowtie.com.hk
+localiiz.com
+wellcome.com.hk
+pns.hk
+yata.hk
+aeonstores.com.hk
+online.citysuper.com.hk
+foodpanda.hk
+scmp.com
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+consumer.org.hk
+greenqueen.com.hk
+littlestepsasia.com/hong-kong</pre>
               </div>
             </div>
           </div>
@@ -3411,6 +4405,63 @@ star.ettoday.net</pre>
             </div>
           </div>
         </details>
+        <details class="avatar-acc">
+          <summary>
+            <span class="avatar-rank">HK</span>
+            <span class="avatar-name">Hong Kong</span>
+          </summary>
+          <div class="avatar-body">
+            <p class="avatar-rationale">Index: not measured (Hong Kong is not in the Kantar study). Lists use the Health &amp; Wellness-Conscious Professionals avatar.</p>
+            <div class="copy-grid">
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; keywords (20)</div>
+                <pre class="copy-pre">健康飲食
+營養師推介
+高纖生果
+低糖生果
+減肥生果
+健康零食
+蘋果功效
+蘋果卡路里
+每日生果份量
+抗氧化食物
+均衡飲食
+控制體重飲食
+腸道健康
+辦公室健康小食
+healthy eating Hong Kong
+high fibre fruit
+low sugar snacks
+apple benefits
+nutritionist tips
+healthy office snacks</pre>
+              </div>
+              <div class="copy-block">
+                <div class="copy-label">Custom Affinity/Intent audience &mdash; URLs (20)</div>
+                <pre class="copy-pre">hk01.com
+bowtie.com.hk
+hk.news.yahoo.com
+consumer.org.hk
+greenqueen.com.hk
+scmp.com
+wellcome.com.hk
+pns.hk
+yata.hk
+aeonstores.com.hk
+online.citysuper.com.hk
+foodpanda.hk
+openrice.com
+timeout.com/hong-kong
+thestandard.com.hk
+baby-kingdom.com
+mamidaily.com
+parentingheadline.com
+localiiz.com
+littlestepsasia.com/hong-kong</pre>
+              </div>
+            </div>
+          </div>
+        </details>
         </div>
       </details>
   </section>
@@ -3442,7 +4493,7 @@ star.ettoday.net</pre>
     return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2];
   }
 
-  var MIN = 0.6, MAX = 1.45;
+  var MIN = 0.55, MAX = 1.45;
 
   function paintHeat(){
     var css = getComputedStyle(document.documentElement);
@@ -3457,17 +4508,17 @@ star.ettoday.net</pre>
     });
   }
 
-  // Real, market-specific Wave 2 BEI-derived multipliers (see the marginal
+  // Market-specific BEI-derived multipliers (Vietnam Wave 3; Thailand, Taiwan, Hong Kong Wave 2) (see the marginal
   // tables and callouts in each tab for how each of these is calculated).
   var DATA_VN = [
-    {label:'18–25', gender:'Male',   value:0.67},
-    {label:'18–25', gender:'Female', value:0.75},
-    {label:'26–35', gender:'Male',   value:0.95},
-    {label:'26–35', gender:'Female', value:1.07},
-    {label:'36–45', gender:'Male',   value:0.97},
-    {label:'36–45', gender:'Female', value:1.09},
-    {label:'46–60', gender:'Male',   value:1.14},
-    {label:'46–60', gender:'Female', value:1.28}
+    {label:'18–25', gender:'Male',   value:0.82},
+    {label:'18–25', gender:'Female', value:0.92},
+    {label:'26–35', gender:'Male',   value:0.90},
+    {label:'26–35', gender:'Female', value:1.02},
+    {label:'36–45', gender:'Male',   value:1.12},
+    {label:'36–45', gender:'Female', value:1.26},
+    {label:'46–60', gender:'Male',   value:0.90},
+    {label:'46–60', gender:'Female', value:1.02}
   ];
   var DATA_TH = [
     {label:'18–25', gender:'Male',   value:0.60},
@@ -3488,6 +4539,16 @@ star.ettoday.net</pre>
     {label:'36–45', gender:'Female', value:0.95},
     {label:'46–60', gender:'Male',   value:0.84},
     {label:'46–60', gender:'Female', value:0.95}
+  ];
+  var DATA_HK = [
+    {label:'18–25', gender:'Male',   value:0.57},
+    {label:'18–25', gender:'Female', value:0.70},
+    {label:'26–35', gender:'Male',   value:0.99},
+    {label:'26–35', gender:'Female', value:1.21},
+    {label:'36–45', gender:'Male',   value:1.12},
+    {label:'36–45', gender:'Female', value:1.37},
+    {label:'46–60', gender:'Male',   value:0.81},
+    {label:'46–60', gender:'Female', value:0.99}
   ];
 
   var svgNS = 'http://www.w3.org/2000/svg';
@@ -3581,9 +4642,10 @@ star.ettoday.net</pre>
     renderChart('chart-vietnam', DATA_VN);
     renderChart('chart-thailand', DATA_TH);
     renderChart('chart-taiwan', DATA_TW);
+    renderChart('chart-hongkong', DATA_HK);
   }
 
-  var TAB_NAMES = ['vietnam','thailand','taiwan'];
+  var TAB_NAMES = ['vietnam','thailand','taiwan','hongkong'];
   function activateTab(name){
     if(TAB_NAMES.indexOf(name) === -1) name = 'vietnam';
     document.querySelectorAll('.tab').forEach(function(b){
