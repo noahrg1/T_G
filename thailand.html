@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ENVY Thailand Targeting Model FY27</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600;700&amp;family=Mrs+Saint+Delafield&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#FAF6F1;
+    --surface:#FFFFFF;
+    --surface-2:#F2E8E2;
+    --ink:#271317;
+    --ink-muted:#7A5B60;
+    --border:#E4D3CE;
+    --brand-red:#7A1228;
+    --brand-red-dark:#4C0B19;
+    --brand-gold:#B07A22;
+    --heat-low:#F6DCE1;
+    --heat-high:#7A1228;
+    --chart-grid:#E4D3CE;
+    --female:#7A1228;
+    --male:#B07A22;
+    --focus:#B07A22;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1B1013;
+      --surface:#241418;
+      --surface-2:#2E181D;
+      --ink:#F3E7E8;
+      --ink-muted:#C9A6AC;
+      --border:#4A2B32;
+      --heat-low:#5C1C28;
+      --heat-high:#FF6E86;
+      --chart-grid:#4A2B32;
+      --female:#FF6E86;
+      --male:#D9A24B;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1B1013;
+    --surface:#241418;
+    --surface-2:#2E181D;
+    --ink:#F3E7E8;
+    --ink-muted:#C9A6AC;
+    --border:#4A2B32;
+    --heat-low:#5C1C28;
+    --heat-high:#FF6E86;
+    --chart-grid:#4A2B32;
+    --female:#FF6E86;
+    --male:#D9A24B;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    margin:0;
+    padding-inline:20px;
+    padding-block:0 40px;
+    font-variant-numeric: tabular-nums;
+    line-height:1.5;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+
+  /* header band */
+  .masthead{
+    background:var(--brand-red);
+    color:#FFF6F2;
+    margin-inline:-20px;
+    padding:28px 20px 26px;
+    margin-bottom:24px;
+  }
+  .masthead-inner{max-width:920px;margin:0 auto;}
+  .wordmark{
+    font-family:'Mrs Saint Delafield',cursive;
+    font-size:2.6rem;
+    line-height:1;
+    display:inline-block;
+  }
+  .tagline{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.65rem;
+    color:#F0C9D1;
+    margin:2px 0 18px;
+    font-weight:600;
+  }
+  h1.title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(1.5rem,4vw,2.15rem);
+    margin:0 0 8px;
+    text-wrap:balance;
+    color:#FFF9F7;
+  }
+  .subtitle{
+    color:#F0D2D8;
+    font-size:.98rem;
+    max-width:64ch;
+    margin:0;
+  }
+
+  h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.3rem;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
+  h3{margin:0;}
+  .section-note{
+    color:var(--ink-muted);
+    font-size:.88rem;
+    margin:0 0 16px;
+    max-width:64ch;
+  }
+  section{margin-bottom:36px;}
+
+  /* intro + snapshot (shared, above tabs) */
+  .intro-note{
+    color:var(--ink-muted);
+    font-size:.94rem;
+    max-width:74ch;
+    margin:0 0 8px;
+  }
+  .intro-note + .intro-note{margin:0 0 22px;}
+  .snapshot-wrap{margin-bottom:8px;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  caption{
+    text-align:left;
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-muted);
+    font-weight:600;
+    padding:10px 12px 6px;
+    background:var(--surface);
+  }
+  th,td{
+    padding:9px 12px;
+    text-align:left;
+    font-size:.92rem;
+    border-top:1px solid var(--border);
+  }
+  th{color:var(--ink-muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;}
+  td.num, th.num{text-align:right;font-weight:600;}
+  tr.in-scope td:first-child{font-weight:700;color:var(--ink);}
+  .overflow-x{overflow-x:auto;}
+
+  /* tabs */
+  .tabbar{
+    flex-wrap:wrap;
+    position:sticky;
+    top:env(safe-area-inset-top,0px);
+    z-index:5;
+    display:flex;
+    gap:8px;
+    background:var(--bg);
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+    margin-bottom:28px;
+  }
+  .tab{
+    appearance:none;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--ink-muted);
+    font:inherit;
+    font-weight:600;
+    font-size:.86rem;
+    padding:9px 20px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .tab:hover{border-color:var(--brand-red);color:var(--ink);}
+  .tab:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}
+  .tab.active{
+    background:var(--brand-red);
+    border-color:var(--brand-red);
+    color:#FFF6F2;
+  }
+
+  /* market signal stat chips */
+  .stat-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px;}
+  .stat-chip{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px 16px;
+    font-size:.78rem;
+    color:var(--ink-muted);
+    min-width:104px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    font-weight:600;
+  }
+  .stat-chip.highlight{border-color:var(--brand-red);}
+  .stat-chip b{
+    display:block;
+    font-size:1.2rem;
+    color:var(--ink);
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    text-transform:none;
+    letter-spacing:0;
+    margin-top:2px;
+  }
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-size:.7rem;
+    font-weight:700;
+    color:var(--brand-gold);
+    margin-bottom:6px;
+    display:block;
+  }
+
+  .callout{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:4px solid var(--brand-red);
+    border-radius:6px;
+    padding:16px 18px;
+    font-size:.92rem;
+    color:var(--ink);
+  }
+  .callout.flag{border-left-color:var(--brand-gold);}
+  .callout code{
+    background:var(--surface-2);
+    padding:1px 6px;
+    border-radius:4px;
+    font-family:'Inter',monospace;
+    font-size:.85em;
+  }
+  .callout .formula{
+    display:block;
+    margin-top:10px;
+    font-weight:600;
+    font-family:'Inter',monospace;
+    font-size:.95em;
+    color:var(--brand-red);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .callout .formula{ color:var(--heat-high); }
+  }
+  :root[data-theme="dark"] .callout .formula{ color:var(--heat-high); }
+
+  .marginals{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:560px){ .marginals{grid-template-columns:1fr;} }
+
+  /* DV360 targeting accordion */
+  .market-acc{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  .market-acc > summary{
+    list-style:none;
+    cursor:pointer;
+    padding:16px 18px;
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    flex-wrap:wrap;
+    background:var(--surface-2);
+  }
+  .market-acc > summary::-webkit-details-marker{display:none;}
+  .market-acc > summary::before{
+    content:'+';
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.1rem;
+    color:var(--brand-red);
+    width:1em;
+  }
+  .market-acc[open] > summary::before{content:'\2212';}
+  .market-acc-name{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--ink);
+  }
+  .market-acc-sub{
+    font-size:.82rem;
+    color:var(--ink-muted);
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+  .market-acc-body{padding:18px 18px 6px;}
+  .market-acc > summary:focus-visible{outline:2px solid var(--focus); outline-offset:-2px;}
+
+  .avatar-acc{
+    border:1px solid var(--border);
+    border-radius:7px;
+    margin-bottom:12px;
+    background:var(--bg);
+  }
+  .avatar-acc > summary{
+    list-style:none;
+    cursor:pointer;
+    padding:12px 14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .avatar-acc > summary::-webkit-details-marker{display:none;}
+  .avatar-acc > summary::after{
+    content:'+';
+    margin-left:auto;
+    color:var(--ink-muted);
+    font-family:'Fraunces',serif;
+    font-size:1rem;
+  }
+  .avatar-acc[open] > summary::after{content:'\2212';}
+  .avatar-acc > summary:focus-visible{outline:2px solid var(--focus); outline-offset:-2px;}
+  .avatar-rank{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:24px;
+    height:24px;
+    border-radius:999px;
+    background:var(--brand-red);
+    color:#FFF6F2;
+    font-size:.78rem;
+    font-weight:700;
+    flex-shrink:0;
+  }
+  .avatar-name{font-weight:600;font-size:.96rem;}
+  .avatar-body{padding:2px 14px 16px;}
+  .avatar-rationale{
+    color:var(--ink-muted);
+    font-size:.86rem;
+    max-width:80ch;
+    margin:0 0 14px;
+  }
+  .ot-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  @media (max-width:640px){ .ot-grid{grid-template-columns:1fr;} }
+  .ot-block{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:10px 12px;
+  }
+  .ot-label{
+    display:block;
+    font-size:.7rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--brand-gold);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .chip-list{list-style:none;margin:0;padding:0;}
+  .chip-list li{
+    display:flex;
+    gap:8px;
+    align-items:baseline;
+    font-size:.82rem;
+    padding:3px 0;
+    border-top:1px solid var(--border);
+  }
+  .chip-list li:first-child{border-top:none;}
+  .chip-id{
+    font-family:'Inter',monospace;
+    font-size:.72rem;
+    color:var(--ink-muted);
+    flex-shrink:0;
+  }
+  .copy-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  @media (max-width:640px){ .copy-grid{grid-template-columns:1fr;} }
+  .copy-label{
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--ink-muted);
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .copy-pre{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:10px 12px;
+    font-family:'Inter',monospace;
+    font-size:.78rem;
+    line-height:1.55;
+    white-space:pre-wrap;
+    word-break:break-word;
+    max-height:220px;
+    overflow-y:auto;
+    margin:0;
+    color:var(--ink);
+  }
+
+  .heat-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  @media (max-width:640px){ .heat-wrap{grid-template-columns:1fr;} }
+
+  .heat-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:16px;
+  }
+  .heat-card h3{
+    font-family:'Fraunces',serif;
+    font-size:1rem;
+    font-weight:600;
+    margin:0 0 2px;
+  }
+  .heat-card .sub{font-size:.78rem;color:var(--ink-muted);margin:0 0 12px;}
+  .heatgrid{
+    display:grid;
+    grid-template-columns:64px 1fr 1fr;
+    gap:6px;
+  }
+  .heatgrid .lbl{
+    display:flex;align-items:center;
+    font-size:.8rem;color:var(--ink-muted);font-weight:600;
+  }
+  .heatgrid .colhead{
+    text-align:center;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--ink-muted);
+    font-weight:700;
+    padding-bottom:4px;
+  }
+  .cell{
+    border-radius:6px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:10px 4px;
+    min-height:52px;
+    font-weight:700;
+    font-size:1.02rem;
+    transition:transform .15s ease;
+  }
+  .cell .agelabel{font-weight:500;font-size:.62rem;opacity:.85;margin-top:2px;text-transform:uppercase;letter-spacing:.03em;}
+  .cell.changed{outline:2px dashed currentColor;outline-offset:-4px;}
+
+  .legend{
+    display:flex;align-items:center;gap:10px;
+    margin-top:14px;font-size:.72rem;color:var(--ink-muted);
+  }
+  .legend .bar{
+    height:8px;flex:1;border-radius:4px;
+    background:linear-gradient(90deg, var(--heat-low), var(--heat-high));
+  }
+
+  .chart-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:20px 20px 8px;
+  }
+  .market-chart{width:100%;height:auto;overflow:visible;}
+  .chart-legend{display:flex;gap:18px;font-size:.82rem;color:var(--ink-muted);margin-top:6px;padding-bottom:12px;}
+  .chart-legend span{display:inline-flex;align-items:center;gap:6px;}
+  .swatch{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+  .tooltip{
+    position:fixed;
+    pointer-events:none;
+    background:var(--ink);
+    color:var(--bg);
+    font-size:.76rem;
+    padding:5px 9px;
+    border-radius:5px;
+    opacity:0;
+    transform:translate(-50%,-120%);
+    transition:opacity .1s ease;
+    white-space:nowrap;
+    z-index:10;
+    font-weight:600;
+  }
+
+  .caveats{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:16px 18px;
+    font-size:.86rem;
+    color:var(--ink-muted);
+  }
+  .caveats ul{margin:6px 0 0;padding-left:18px;}
+  .caveats li{margin-bottom:8px;}
+  .caveats strong{color:var(--ink);}
+
+  footer{
+    font-size:.75rem;
+    color:var(--ink-muted);
+    border-top:1px solid var(--border);
+    padding-top:14px;
+    margin-top:8px;
+  }
+
+  a{color:var(--brand-red);}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) a{color:var(--heat-high);}
+  }
+  :root[data-theme="dark"] a{color:var(--heat-high);}
+
+  /* single-market doc additions */
+  .masthead{background:#FFFDFB;color:var(--ink);border-bottom:6px solid #c91235;}
+  .masthead .logo{width:132px;height:auto;display:block;margin:0 0 6px;}
+  .masthead .tagline{color:#c91235;}
+  .masthead h1.title{color:#4C0B19;}
+  .masthead .subtitle{color:#6B4E53;}
+  .toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;margin:0 0 26px;padding:10px 0;border-bottom:1px solid var(--border);}
+  .toc a{text-decoration:none;}
+  .kv td:first-child{font-weight:600;white-space:nowrap;width:1%;}
+  .kv td.note{color:var(--ink-muted);font-size:.82rem;}
+  .upd{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+       background:#c91235;color:#fff;border-radius:3px;padding:1px 5px;margin-right:6px;vertical-align:1px;}
+  .wide td{vertical-align:top;font-size:.84rem;}
+  .wide td.inv{color:var(--ink-muted);min-width:220px;}
+  .wide td.aud{min-width:260px;}
+  .wide td:nth-child(5){min-width:150px;}
+  .split-bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:10px 0 6px;font-size:.82rem;font-weight:600;}
+  .split-bar div{display:flex;align-items:center;padding:0 10px;color:#fff;white-space:nowrap;}
+  .split-bar .con{background:#7A1228;}
+  .split-bar .vel{background:#B07A22;}
+  ol.math{margin:8px 0 0;padding-left:20px;font-size:.92rem;max-width:72ch;}
+  ol.math li{margin-bottom:4px;}
+  .strokes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+  @media (max-width:640px){.strokes{grid-template-columns:1fr;}}
+  .strokes .box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+  .strokes h4{margin:0 0 6px;font-size:.9rem;}
+  .strokes ul{margin:0;padding-left:18px;font-size:.86rem;}
+  .strokes li{margin-bottom:4px;}
+  .cal td.p{font-weight:600;color:var(--brand-red);}
+  .cal td{font-size:.78rem;text-align:center;}
+  .cal td:first-child{text-align:left;font-weight:600;white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="masthead">
+<div class="masthead-inner">
+<svg aria-label="ENVY" class="logo" fill="#c91235" role="img" viewbox="0 0 1225 550" xmlns="http://www.w3.org/2000/svg"><path d="M248.1,118.98C248.1,54.43,206.33,0,136.71,0,62.03,0,.65,72.78.65,151.89c0,84.17,56.96,145.56,132.27,145.56,54.43,0,100.63-31.01,111.39-94.3-24.05,32.27-53.79,44.3-91.77,44.3-58.22,0-107.59-46.83-107.59-116.45,0-4.43,0-8.23.64-12.03h202.52ZM127.22,31.01c37.34,0,62.65,25.31,62.65,64.55H49.38C60.77,53.79,92.41,31.01,127.22,31.01Z"></path><path d="M540.64,93.03c0-55.06-24.05-93.03-75.94-93.03-42.4,0-71.51,26.58-93.67,48.1h-14.55V6.33h-101.26v25.31h45.56v234.17h-45.56v25.31h146.82v-25.31h-45.56V77.84c16.45-15.82,40.5-33.54,66.45-33.54,39.24,0,62.02,22.15,62.02,64.55v156.95h-45.57v25.31h146.83v-25.31h-45.57V93.03Z"></path><path d="M1221.84,300.14l-2.21-7.89s-2.69,10.46-2.69,10.46c-13.05,50.73-80.08,63.58-124.16,68.5-37.26,4.15-73.72.99-110.94-3.1l-.9-.11L1113.41,31.63h29.11V6.32h-121.36v25.31h61.87l-82.27,212.65-72.78-212.65h50.63V6.32h-230.52v25.31h52.53l-79.11,187.33-75.95-187.33h50.63V6.32h-141.13v25.31h29.11l124.04,278.47L830.99,31.63h35.6l105.17,282.25-17.18,50.24-5.12-.62c-37.77-4.6-75.83-7.46-113.89-7.08-31.17.31-63.86,1.49-93.37,12.61-26.82,10.11-47.48,29.82-52.55,58.77-7.8,44.5,19.7,99.96,79.25,115.74,12.37,3.28,24.64,4.94,36.48,4.94,65.65,0,120.03-42.78,164.41-139.58.61-1.32,40.05,3.56,44.3,3.84,31.64,2.09,67.76,3.31,99.34-1.98,30.63-5.13,59.45-14.88,84.08-34.73,23.53-18.96,31.43-46.82,24.33-75.89ZM925.71,424.6c-36.01,52.43-81.14,78.13-138.78,78.56-27.7,0-56.89-10.81-75.85-28.93-1.79-1.71-3.52-3.65-5.42-6.11-1.67-2.2-6.8-10.22-2.58-21.12,1.89-4.88,5.66-9.24,9.36-13.3,21.88-24.01,62.03-35.68,119.98-35.68,33.91,0,71.13,3.93,103.81,7.76-2.75,5.81-4.57,9.06-10.53,18.82Z"></path></svg>
+<div class="tagline">reach for exceptional</div>
+<h1 class="title">Thailand Targeting Model FY27</h1>
+<p class="subtitle">ROAS multipliers by age and gender, penetration and frequency targeting, the conquest vs velocity split, DV360 avatars and the FY27 plan’s audience and channel targeting for Thailand.</p>
+</div>
+</div>
+<div class="wrap"><nav class="toc"><a href="#plan-brief">Brief &amp; KPIs</a><a href="#panel-thailand">Multipliers</a><a href="#penetration-frequency">Penetration &amp; frequency</a><a href="#conquest-velocity">Conquest vs velocity</a><a href="#channel-targeting">Channel targeting</a><a href="#dv360-targeting">DV360 avatars</a><a href="#plan-activation">Plan activation</a><a href="#demand-space-targeting">Demand spaces</a></nav>
+<section>
+<p class="intro-note">Segment multiplier indexed off Brand Equity Index (BEI), with a future-demand modifier on 18–35, currently set to <strong>+0%</strong> (no uplift applied — raw and adjusted figures match). Indexed off the latest NIQ Brand Health Tracker for Thailand, broken out by age, gender and household income: Thailand Wave 2 (fielded 17–29 June 2026).</p>
+<div class="snapshot-wrap overflow-x">
+<table>
+<caption>ENVY™ brand concept-test results, Asia (2025)</caption>
+<thead><tr><th>Market</th><th class="num">Desire</th><th class="num">Distinctiveness</th><th class="num">Purchase intent</th><th class="num">Brand fit</th></tr></thead>
+<tbody>
+
+
+<tr class="in-scope"><td>Thailand</td><td class="num">94%</td><td class="num">96%</td><td class="num">99%</td><td class="num">100%</td></tr>
+
+
+
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2>Demand-space alignment &amp; targeting implications</h2>
+<p class="section-note">Kantar/T&amp;G Demand Spaces Report (APAC Landscape, Oct 2025). Country-level demand-space indexing, China/Taiwan/Thailand/Vietnam, n=500 per market, mid/affluent income tier, 18–64yo, apple non-rejectors.</p>
+<p style="max-width:70ch;margin:0 0 14px;"><strong>ENVY’s demand spaces:</strong> Special Time to Celebrate (Primary), Sweet Treat (Stretch). Occasion needs: “to treat or reward myself,” “to demonstrate my good taste.” Context: solo/intimate sharing, on-the-go.</p>
+<div class="snapshot-wrap overflow-x">
+<table>
+<caption>ENVY demand-space index vs regional average = 100 (Kantar/T&amp;G)</caption>
+<thead><tr><th>Demand space</th><th>Role</th><th class="num">Regional share</th><th class="num">Thailand ix</th></tr></thead>
+<tbody>
+<tr class="in-scope"><td>Special Time to Celebrate</td><td>Primary</td><td class="num">5%</td><td class="num">67</td></tr>
+<tr class="in-scope"><td>Sweet Treat</td><td>Stretch</td><td class="num">14%</td><td class="num">136</td></tr>
+<tr><td style="color:var(--ink-muted);">Everyday Health</td><td style="color:var(--ink-muted);">Category whitespace, unbranded</td><td class="num" style="color:var(--ink-muted);">18%</td><td class="num" style="color:var(--ink-muted);">76</td></tr>
+<tr><td style="color:var(--ink-muted);">Health Focus</td><td style="color:var(--ink-muted);">Category whitespace, unbranded</td><td class="num" style="color:var(--ink-muted);">19%</td><td class="num" style="color:var(--ink-muted);">93</td></tr>
+<tr><td style="color:var(--ink-muted);">Feel-Good Finish</td><td style="color:var(--ink-muted);">Category whitespace, unbranded</td><td class="num" style="color:var(--ink-muted);">17%</td><td class="num" style="color:var(--ink-muted);">98</td></tr>
+</tbody>
+</table>
+</div>
+<p class="section-note" style="margin:6px 0 0;">Index &lt;80 = under-index. 120+ = over-index. Apples hold 32–40% share of Health occasions regardless of brand. Hong Kong and Singapore are not covered by the Kantar/T&amp;G study, so they have no demand-space index.</p>
+<div class="callout">
+<strong>Scope:</strong> moments of consumption, not purchase occasions. Gifting excluded.
+      <ul style="margin:10px 0 0;padding-left:18px;">
+
+<li>Thailand: Sweet Treat index 136 (highest of three); Special Time to Celebrate index 67; Filling Fuel index 138.</li>
+
+
+
+</ul>
+
+</div>
+</section>
+<section id="plan-brief">
+<h2>Plan brief: audience, geography and KPIs</h2>
+<p class="section-note">From the Thailand FY27 plan workbook (Inputs . Brief and Flighting Plan tabs).</p>
+<div class="snapshot-wrap overflow-x"><table class="kv"><caption>Brief</caption><tbody><tr><td>Annual budget NZD</td><td>600,000</td><td class="note"></td></tr><tr><td>Launch</td><td>24 Feb 2027 TBC</td><td class="note"></td></tr><tr><td>Objective</td><td>Defend premium leadership; convert current users to BUMO while maintaining awareness and household recruitment.</td><td class="note">NIQ W2; client calendar</td></tr><tr><td>Messaging</td><td>Reach for Exceptional</td><td class="note">Global brand platform; local copy approval TBC</td></tr><tr><td>Core audience</td><td>Core 26–35 female premium value recovery (NIQ); master activation tiers 25–34 / 35–44, female first; test male and 18–24 / 45–64. See master inputs below.</td><td class="note">NIQ W2; MediaCo master O1</td></tr><tr><td>Growth audience</td><td>18–25 recruitment test</td><td class="note">Test, not hard exclusion of other adults</td></tr><tr><td>Gender</td><td>Male &amp; Female</td><td class="note">Female skew where supported; retain broad scale</td></tr><tr><td>Extended core</td><td>36–45</td><td class="note">NIQ W2</td></tr><tr><td>Audience structure</td><td>Broad + occasion-led + eligible remarketing</td><td class="note">User-supplied TH avatars; see Activation mapping. Platform eligibility TBC.</td></tr><tr><td>Language</td><td>Thai; English test only if approved</td><td class="note">Proposed</td></tr><tr><td>Landing page / tracking</td><td>TBC</td><td class="note">Confirm retailer links, GA4 and Floodlight</td></tr><tr><td>Geography</td><td>Thailand; bid multiplier skew: Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen; stock and platform availability TBC.</td><td class="note">MediaCo master O1; NIQ Tier 1 &amp; 2 study geography (population denominator only)</td></tr><tr><td>Retail partners</td><td>Makro, Lotus’s, Tops, Big C; wholesale TalaadThai, Iyara, Si Moom Muang, Mahanak, Pak Klong Talaad. Confirm store-level stock.</td><td class="note">Client FY27 calendar p1</td></tr><tr><td>Market challenge</td><td>ENVY BEI 3.3 vs Pink Lady 2.2; awareness 72%, current users 51%, BUMO 25%; core 26–35 willingness to pay premium 46%.</td><td class="note">NIQ W2</td></tr><tr><td>Addressable population</td><td>21,600,000</td><td class="note">NIQ W2 p5; population, not platform eligible reach</td></tr></tbody></table></div>
+<div class="snapshot-wrap overflow-x" style="margin-top:14px;"><table><caption>Client KPIs</caption>
+<thead><tr><th>KPI</th><th class="num">Baseline</th><th class="num">FY27 target</th></tr></thead><tbody><tr><td>Household penetration</td><td class="num">14.6%</td><td class="num">15.0%</td></tr><tr><td>Brand awareness</td><td class="num">72%</td><td class="num">77%</td></tr><tr><td>BEI</td><td class="num">3.3</td><td class="num">3.4</td></tr></tbody></table></div>
+<h3 style="margin:22px 0 4px;">Calendar and demand-space priorities</h3>
+<div class="snapshot-wrap overflow-x"><table class="cal">
+<thead><tr><th>Activity</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th></tr></thead><tbody><tr><td>Client season / campaign</td><td class="">Pre-launch / CNY</td><td class="">Late launch / CNY</td><td class="">US season</td><td class="">US season</td><td class="">NZ season launch</td><td class="">NZ launch / sampling</td><td class="">KOL peak / NZ season</td><td class="">KOL peak / MAF</td><td class="">MAF</td><td class="">NZ season</td><td class="">US season preparation</td><td class="">US launch</td></tr><tr><td>Digital / KOL</td><td class="">No activity</td><td class="">Late launch: YT + Meta</td><td class="">Always-on / MT promo</td><td class="">Always-on</td><td class="">NZ launch / MT dark ads</td><td class="">Sampling / MT dark ads</td><td class="">KOL peak</td><td class="">KOL peak / MAF</td><td class="">Always-on / MAF</td><td class="">Always-on</td><td class="">Always-on</td><td class="">US launch</td></tr><tr><td>Special Time to Celebrate / gifting</td><td class="">Off</td><td class="">Support</td><td class="">Support</td><td class="">Support</td><td class="p">Priority</td><td class="p">Priority</td><td class="p">Priority</td><td class="p">Priority</td><td class="p">Priority</td><td class="">Support</td><td class="p">Priority</td><td class="">Support</td></tr><tr><td>Premium self-treat / repeat</td><td class="">Off</td><td class="">Support</td><td class="p">Priority</td><td class="p">Priority</td><td class="p">Priority</td><td class="p">Priority</td><td class="p">Priority</td><td class="p">Priority</td><td class="">Support</td><td class="p">Priority</td><td class="p">Priority</td><td class="p">Priority</td></tr></tbody></table></div>
+</section>
+
+
+
+<!-- ================= THAILAND ================= -->
+<div class="market-panel single" id="panel-thailand" role="tabpanel">
+<section>
+<h2>Market signal — Thailand</h2>
+<p class="section-note">Wave 2 Brand Health Tracker (NIQ, fielded 17–29 June 2026).</p>
+<div class="stat-row">
+<div class="stat-chip">Desire<b>94%</b></div>
+<div class="stat-chip">Distinctiveness<b>96%</b></div>
+<div class="stat-chip">Purchase intent<b>99%</b></div>
+<div class="stat-chip">Brand fit<b>100%</b></div>
+<div class="stat-chip highlight">Total BEI (W2)<b>3.3</b></div>
+</div>
+<div class="callout">
+<strong>Not a measured ROAS model.</strong> Multiplier = segment BEI ÷ total BEI (Thailand-specific).<br/>
+        Distinctiveness 96% — highest of three markets.<br/>
+        Sweet Treat index: 136 (ENVY Stretch space). Special Time to Celebrate index: 67 (ENVY Primary space).<br/>
+        Creative framing priority: Sweet Treat occasion over Special Time to Celebrate occasion.<br/>
+        Household penetration 14.6% (NIQ Wave 2), FY27 target 15.0% (Thailand FY27 calendar).<br/>
+        Market priority: 2 of 3 Kantar-ranked markets.
+        <span class="formula">multiplier = segment BEI ÷ total BEI (3.3)</span>
+</div>
+</section>
+<section>
+<h2>Marginal multipliers</h2>
+<p class="section-note">The two dimensions the tracker measures independently. Base 1x = total population BEI of 3.3.</p>
+<div class="marginals">
+<table>
+<caption>By age</caption>
+<thead><tr><th>Age band</th><th class="num">BEI</th><th class="num">Multiplier</th></tr></thead>
+<tbody>
+<tr><td>18–25</td><td class="num">2.1</td><td class="num">0.64x</td></tr>
+<tr><td>26–35</td><td class="num">3.4</td><td class="num">1.03x</td></tr>
+<tr><td>36–45</td><td class="num">3.4</td><td class="num">1.03x</td></tr>
+<tr><td>46–60</td><td class="num">3.3</td><td class="num">1.00x</td></tr>
+</tbody>
+</table>
+<table>
+<caption>By gender</caption>
+<thead><tr><th>Gender</th><th class="num">BEI</th><th class="num">Multiplier</th></tr></thead>
+<tbody>
+<tr><td>Male</td><td class="num">3.1</td><td class="num">0.94x</td></tr>
+<tr><td>Female</td><td class="num">3.5</td><td class="num">1.06x</td></tr>
+<tr><td style="color:var(--ink-muted);font-size:.82rem;">Total (base)</td><td class="num" style="color:var(--ink-muted);">3.3</td><td class="num" style="color:var(--ink-muted);">1.00x</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2>Combined age × gender multiplier</h2>
+<p class="section-note">Age × gender indices multiplied together — the tracker doesn’t cross-tab these two dimensions, so this assumes independence rather than reading it off a measured cell. The dashed outline marks the future-demand modifier’s target cohort (18–35) — currently set to +0%, so these cells match the raw grid.</p>
+<div class="heat-wrap">
+<div class="heat-card">
+<h3>Raw, BEI-derived</h3>
+<p class="sub">Before any strategic adjustment</p>
+<div class="heatgrid">
+<div></div><div class="colhead">Male</div><div class="colhead">Female</div>
+<div class="lbl">18–25</div>
+<div class="cell heat" data-value="0.60">0.60x<span class="agelabel">Male</span></div>
+<div class="cell heat" data-value="0.68">0.68x<span class="agelabel">Female</span></div>
+<div class="lbl">26–35</div>
+<div class="cell heat" data-value="0.97">0.97x<span class="agelabel">Male</span></div>
+<div class="cell heat" data-value="1.09">1.09x<span class="agelabel">Female</span></div>
+<div class="lbl">36–45</div>
+<div class="cell heat" data-value="0.97">0.97x<span class="agelabel">Male</span></div>
+<div class="cell heat" data-value="1.09">1.09x<span class="agelabel">Female</span></div>
+<div class="lbl">46–60</div>
+<div class="cell heat" data-value="0.94">0.94x<span class="agelabel">Male</span></div>
+<div class="cell heat" data-value="1.06">1.06x<span class="agelabel">Female</span></div>
+</div>
+</div>
+<div class="heat-card">
+<h3>Future-demand adjusted (+0%)</h3>
+<p class="sub">Modifier target: 18–35 — no uplift currently applied</p>
+<div class="heatgrid">
+<div></div><div class="colhead">Male</div><div class="colhead">Female</div>
+<div class="lbl">18–25</div>
+<div class="cell heat changed" data-value="0.60">0.60x<span class="agelabel">Male</span></div>
+<div class="cell heat changed" data-value="0.68">0.68x<span class="agelabel">Female</span></div>
+<div class="lbl">26–35</div>
+<div class="cell heat changed" data-value="0.97">0.97x<span class="agelabel">Male</span></div>
+<div class="cell heat changed" data-value="1.09">1.09x<span class="agelabel">Female</span></div>
+<div class="lbl">36–45</div>
+<div class="cell heat" data-value="0.97">0.97x<span class="agelabel">Male</span></div>
+<div class="cell heat" data-value="1.09">1.09x<span class="agelabel">Female</span></div>
+<div class="lbl">46–60</div>
+<div class="cell heat" data-value="0.94">0.94x<span class="agelabel">Male</span></div>
+<div class="cell heat" data-value="1.06">1.06x<span class="agelabel">Female</span></div>
+</div>
+</div>
+</div>
+<div class="legend">
+<span>0.45x</span><div class="bar"></div><span>1.45x</span>
+</div>
+</section>
+<section>
+<h2>Final spend-weighting, by segment</h2>
+<p class="section-note">Adjusted multipliers, ranked. This is what a budget split would key off.</p>
+<div class="chart-card">
+<svg aria-label="Bar chart of final adjusted ROAS multipliers by age and gender segment, Thailand" class="market-chart" id="chart-thailand" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 860 340"></svg>
+<div class="chart-legend">
+<span><span class="swatch" style="background:var(--male)"></span>Male</span>
+<span><span class="swatch" style="background:var(--female)"></span>Female</span>
+</div>
+</div>
+</section>
+<section>
+<div class="caveats">
+<strong>Reading this responsibly</strong>
+<ul>
+<li><strong>BEI is a proxy, not ROAS.</strong> Thailand's tracker doesn't report media efficiency by demographic either — this is brand sentiment, not measured conversion.</li>
+<li><strong>The combined grid assumes independence.</strong> Age and gender multipliers are multiplied together because the tracker reports them as separate marginals — there's no actual "Female 18–25" BEI cell in the data.</li>
+<li><strong>18–25 is Thailand's weakest cohort by a wide margin</strong> (BEI 2.1 vs 3.3–3.4 everywhere else). The future-demand modifier is currently set to +0%, so no uplift is being applied to narrow that gap right now — 18–25 stays the lowest-indexed cohort on the raw numbers alone.</li>
+<li><strong>Household income isn't in this grid.</strong> Wave 2 also reports BEI by income (High 3.4 / Medium 3.6 / Low 3.0) — adding it as a third dimension would sharpen this further.</li>
+</ul>
+</div>
+</section>
+<footer>
+      Source: T&amp;G Brand Health Tracker Wave 2, Thailand (NIQ, fielded 17–29 June 2026) · ENVY™ Brand Blueprint, July 2025 · Multipliers are MediaCo own derivation, not figures published by NIQ or T&amp;G.
+    </footer>
+</div>
+
+
+
+
+
+
+<section id="penetration-frequency">
+<h2>FY27 penetration and frequency targeting</h2>
+<p class="section-note">How the multipliers above turn into FY27 buying. Penetration figures: NIQ household studies (Vietnam Wave 3, Nov 2026; Thailand, Taiwan, Hong Kong and Singapore Wave 2). Targets: T&amp;G FY27 market calendars and sales plans. Reach needed assumes 20% of reached non-buying households try ENVY in-year.</p>
+<div class="snapshot-wrap overflow-x">
+<table>
+<caption>Household penetration gap and frequency plan, by market</caption>
+<thead><tr><th>Market</th><th class="num">ENVY HH penetration (now → FY27)</th><th class="num">Apple category penetration</th><th class="num">New buying HH needed</th><th class="num">HH reach needed</th><th>Frequency plan</th></tr></thead>
+<tbody>
+
+<tr class="in-scope"><td>Thailand</td><td class="num">14.6% → 15.0%</td><td class="num">75%</td><td class="num">~20,000</td><td class="num">~3.3%</td><td style="min-width:260px;">Not modelled. Small gap: weight to frequency within a tight reach. 5–8 exposures a month per the Nielsen curve.</td></tr>
+
+
+
+</tbody>
+</table>
+</div>
+<span class="formula" style="display:block;margin:10px 0 18px;font-family:var(--mono,monospace);font-size:.82rem;color:var(--ink-muted);">HH reach needed = (target − current penetration) ÷ ((category − current penetration) × 20% trial)</span>
+<div class="callout">
+<strong>Three audience tiers, in buying order.</strong><br/>
+      1. Conquest: apple-category buyers who don’t buy ENVY. This is where new households come from. Use the age × gender weights above, and the conquest keyword lists below.<br/>
+      2. Sequential retargeting: people already served prospecting ads, held to a monthly frequency cap. The Nielsen DBE study shows awareness and intent lift rising with exposures, which is why the frequency plan above moves impressions here.<br/>
+      3. Existing ENVY buyers: lift buying frequency and brand-used-most-often through retailer media. Current users to brand used most often: Thailand 51% → 25%.
+    </div>
+<h3 style="margin:22px 0 4px;">Conquest keyword lists</h3>
+<p class="section-note">Competitor brand names from each market’s NIQ tracker, in the local language. Hong Kong and Taiwan in Traditional Chinese; Hong Kong mixed with English; Singapore mainly English with Simplified Chinese. Paste into a Custom Intent audience.</p>
+<div class="copy-grid">
+
+<div class="copy-block">
+<div class="copy-label">Thailand — conquest keywords (20)</div>
+<pre class="copy-pre">แอปเปิ้ลวอชิงตัน
+แอปเปิ้ล Pink Lady
+แอปเปิ้ล Jazz
+แอปเปิ้ล Mr Apple
+แอปเปิ้ล Rockit
+แอปเปิ้ล Dazzle
+แอปเปิ้ล Cosmic Crisp
+แอปเปิ้ล Ambrosia
+แอปเปิ้ลฟูจิ
+แอปเปิ้ลญี่ปุ่น
+แอปเปิ้ลนิวซีแลนด์
+แอปเปิ้ลพันธุ์ไหนอร่อย
+แอปเปิ้ลพันธุ์ไหนหวานที่สุด
+แอปเปิ้ลกรอบที่สุด
+เปรียบเทียบพันธุ์แอปเปิ้ล
+แอปเปิ้ลนำเข้าราคา
+แอปเปิ้ลพรีเมียมยี่ห้อไหนดี
+ซื้อแอปเปิ้ลนำเข้าที่ไหน
+แอปเปิ้ลแดง
+แอปเปิ้ลเขียว</pre>
+<p class="section-note" style="margin:6px 0 0;font-size:.78rem;">NIQ Wave 2 competitor set: Washington, Pink Lady, JAZZ, Mr Apple, Rockit, Dazzle, Cosmic Crisp, Ambrosia; Fuji (Japan) also heavily cross-purchased.</p>
+</div>
+
+
+
+</div>
+</section>
+<section id="conquest-velocity">
+<h2>Conquest vs velocity split</h2>
+<p class="section-note">How much targeting goes to finding new households (conquest) and how much to getting existing and BEI-aligned buyers to buy more often (velocity). Worked from T&amp;G’s own penetration and sales KPIs.</p>
+<div class="split-bar"><div class="con" style="width:20%">Conquest 20%</div><div class="vel" style="width:80%">Velocity 80%</div></div>
+<ol class="math">
+<li>Household penetration goes from 14.6% to 15.0%: about 20,000 new buying households.</li>
+<li>Velocity job: existing ENVY households buy 10% more than last year.</li>
+<li>Conquest job: each new household buys half of what a current buyer buys in a year.</li>
+<li>Conquest volume against velocity volume = (15.0 − 14.6) ÷ (14.6 × 0.2) = 0.14, so conquest is about 12% of the extra volume. That is under the 20% floor, so the split is set at 20 / 80.</li>
+<li>NZ$120,000 conquest, NZ$480,000 velocity, from the NZ$600,000 budget.</li>
+</ol>
+<p class="section-note" style="margin-top:8px;">The Thailand plan gives the FY27 forecast (919,986 TCEs) but not last year’s volume, so the extra TCEs from each job can’t be shown. The split doesn’t depend on volume, only on the penetration KPI. It fits the brief’s objective: convert current users to brand bought most often.</p>
+<div class="strokes"><div class="box"><h4>Conquest: find households that don’t buy ENVY</h4><ul><li><strong>Audience:</strong> Apple buyers who don't buy ENVY: in-market grocery shoppers and buyers of Washington, Pink Lady, JAZZ, Mr Apple, Rockit, Dazzle, Cosmic Crisp and Ambrosia</li><li><strong>Exclude:</strong> ENVY buyers, site visitors who bought and retailer purchasers, so the spend finds new households</li><li><strong>Channels:</strong> CTV and YouTube for reach, broad Meta, TikTok in the July–August KOL peak, competitor and category keywords in search</li><li><strong>Measure:</strong> Awareness (72% to 77%), trial and new buying households</li></ul></div><div class="box"><h4>Velocity: BEI-aligned, existing and likely buyers</h4><ul><li><strong>Audience:</strong> Highest-BEI group: women 26–35 (the plan core), extending to 36–45, plus ENVY buyers and engagers; bid skew to Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi and Khon Kaen</li><li><strong>Channels:</strong> Sequential retargeting with higher frequency caps, Meta Advantage+ seeded with ENVY engagers, PMax and branded search, DOOH near Makro, Lotus’s, Tops and Big C</li><li><strong>Creative:</strong> Sweet Treat and self-treat occasions first, then Special Time to Celebrate; reasons to buy again</li><li><strong>Measure:</strong> Current users (51%) to brand bought most often (25%), BEI 3.3 to 3.4, repeat purchase</li></ul></div></div>
+</section>
+<section id="channel-targeting">
+<h2>Channel targeting from the tactical plan</h2>
+<p class="section-note">Every line of the Thailand tactical plan, NZ$600,000 in total. “Audience lists” shows which of the activation lists below each line uses. Inventory names come from the plan and are still to be confirmed for availability, suitability and local language.</p>
+<div class="snapshot-wrap overflow-x"><table class="wide">
+<thead><tr><th>Channel</th><th>Funnel</th><th class="num">NZ$</th><th>Audience / targeting</th><th>Audience lists</th><th>Inventory and notes</th></tr></thead>
+<tbody><tr><td><strong>C-TV (Targeted / Database Match)</strong><br/><span style="color:var(--ink-muted)">CTV video</span></td><td>Aware</td><td class="num">53,500</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; Core 26–35, female priority for premium value recovery; extend 36–45; 18–25 recruitment test; both genders. No hard income restriction. Broad grocery/food/lifestyle; premium self-treat and occasions.</td><td><div>Off-the-shelf In-Market / Affinity</div><div>Avatar keyword lists</div><div>URL list</div></td><td class="inv">TrueID, AIS Play, ONE31, Ch3Plus, Viu, WeTV, iQIYI Thailand, TCL, Amagi, Samsung TV Plus, Nexxen, Geniee, WhaleTV</td></tr><tr><td><strong>C-TV (Targeted / Database Match)</strong><br/><span style="color:var(--ink-muted)">CTV video</span></td><td>Remarketing</td><td class="num">14,000</td><td class="aud">Eligible site/video/social engagers; first-party with consent; pool size TBC; no prospecting expansion where supported.</td><td><div>Remarketing pools: engagers and consented first-party</div></td><td class="inv">Eligible engagement or consented first-party pools only; validate size and format support. TrueID, AIS Play, ONE31, Ch3Plus, Viu, WeTV, iQIYI Thailand, TCL, Amagi, Samsung TV Plus, Nexxen, Geniee, WhaleTV</td></tr><tr><td><strong>YouTube TV</strong><br/><span style="color:var(--ink-muted)">YouTube on TV / cross-device</span></td><td>Aware</td><td class="num">95,000</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; Core 26–35, female priority for premium value recovery; extend 36–45; 18–25 recruitment test; both genders. No hard income restriction. Broad grocery/food/lifestyle; premium self-treat and occasions.</td><td><div>Off-the-shelf In-Market / Affinity</div><div>Avatar keyword lists</div><div>URL list</div></td><td class="inv">YouTube on Connected TVs only, Youtube across devices - (YouTube ad reach 48.2M, 67.4% of Thailand’s population; DataReportal Digital 2027, late 2026)</td></tr><tr><td><strong>YouTube TV</strong><br/><span style="color:var(--ink-muted)">YouTube on TV / cross-device</span></td><td>Remarketing</td><td class="num">30,300</td><td class="aud">Eligible site/video/social engagers; first-party with consent; pool size TBC; no prospecting expansion where supported.</td><td><div>Remarketing pools: engagers and consented first-party</div></td><td class="inv">Eligible engagement or consented first-party pools only; validate size and format support. YouTube on Connected TVs only, Youtube across devices - (YouTube ad reach 48.2M, 67.4% of Thailand’s population; DataReportal Digital 2027, late 2026)</td></tr><tr><td><strong>Programmatic OOH</strong><br/><span style="color:var(--ink-muted)">DOOH</span></td><td>Aware</td><td class="num">25,000</td><td class="aud">Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen; Retail proximity / premium shopping environments; Makro, Lotus’s, Tops, Big C; wholesale TalaadThai, Iyara, Si Moom Muang, Mahanak, Pak Klong Talaad. Confirm store-level stock.</td><td><span style="color:var(--ink-muted)">—</span></td><td class="inv">Vistar Media Integration with: Plan B Media, VGI, Siam Piwat Group, Central Pattana, The Mall Group, JCDecaux Thailand</td></tr><tr><td><strong>Digital Video</strong><br/><span style="color:var(--ink-muted)">Online video</span></td><td>Aware</td><td class="num">19,700</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; Core 26–35, female priority for premium value recovery; extend 36–45; 18–25 recruitment test; both genders. No hard income restriction. Broad grocery/food/lifestyle; premium self-treat and occasions.</td><td><div>Off-the-shelf In-Market / Affinity</div><div>Avatar keyword lists</div><div>URL list</div></td><td class="inv">YouTube, Thairath Online, Sanook, Khaosod, Matichon, PPTV HD 36, TrueID, Line Today, BBC News Thai</td></tr><tr><td><strong>Native Advertorial</strong><br/><span style="color:var(--ink-muted)">Native advertorial</span></td><td>Aware</td><td class="num">11,500</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; Core 26–35, female priority for premium value recovery; extend 36–45; 18–25 recruitment test; both genders. No hard income restriction. Broad grocery/food/lifestyle; premium self-treat and occasions.</td><td><div>Off-the-shelf In-Market / Affinity</div><div>Avatar keyword lists</div><div>URL list</div></td><td class="inv">Sanook, Thairath, Khaosod, Manager Online, MGR Online, Kapook, The Standard, Matichon, Line Today Thailand, Yahoo Thailand, MSN Thailand, Weather</td></tr><tr><td><strong>Native Advertorial</strong><br/><span style="color:var(--ink-muted)">Native advertorial</span></td><td>Remarketing</td><td class="num">9,500</td><td class="aud">Eligible site/video/social engagers; first-party with consent; pool size TBC; no prospecting expansion where supported.</td><td><div>Remarketing pools: engagers and consented first-party</div></td><td class="inv">Eligible engagement or consented first-party pools only; validate size and format support. Sanook, Thairath, Khaosod, Manager Online, MGR Online, Kapook, The Standard, Matichon, Line Today Thailand, Yahoo Thailand, MSN Thailand, Weather</td></tr><tr><td><strong>Rich-Media</strong><br/><span style="color:var(--ink-muted)">Rich-media display</span></td><td>Aware</td><td class="num">11,200</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; Core 26–35, female priority for premium value recovery; extend 36–45; 18–25 recruitment test; both genders. No hard income restriction. Broad grocery/food/lifestyle; premium self-treat and occasions.</td><td><div>Off-the-shelf In-Market / Affinity</div><div>Avatar keyword lists</div><div>URL list</div></td><td class="inv">Sanook, Thairath, Khaosod, Kapook, The Standard, Matichon, Manager Online</td></tr><tr><td><strong>Rich-Media</strong><br/><span style="color:var(--ink-muted)">Rich-media display</span></td><td>Intent</td><td class="num">3,000</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; premium grocery, fruit, retailer promotions and occasion intent; broad audience signals; avoid excessive segmentation.</td><td><div>Off-the-shelf In-Market / Affinity</div><div>Avatar keyword lists</div><div>URL list</div></td><td class="inv">Sanook, Thairath, Khaosod, Kapook, The Standard, Matichon, Manager Online</td></tr><tr><td><strong>Rich-Media</strong><br/><span style="color:var(--ink-muted)">Rich-media display</span></td><td>Remarketing</td><td class="num">3,000</td><td class="aud">Eligible site/video/social engagers; first-party with consent; pool size TBC; no prospecting expansion where supported.</td><td><div>Remarketing pools: engagers and consented first-party</div></td><td class="inv">Eligible engagement or consented first-party pools only; validate size and format support. Sanook, Thairath, Khaosod, Kapook, The Standard, Matichon, Manager Online</td></tr><tr><td><strong>Meta Traffic, UGC, Posts</strong><br/><span style="color:var(--ink-muted)">Feed / Stories / Reels / UGC</span></td><td>Aware</td><td class="num">55,000</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; Core 26–35, female priority for premium value recovery; extend 36–45; 18–25 recruitment test; both genders. No hard income restriction. Broad grocery/food/lifestyle; premium self-treat and occasions.</td><td><div>Platform interests mapped to avatar themes</div></td><td class="inv">Facebook Feed/Stories/In-App/Pre-Roll, Instagram Feed/Reels/Pre-Roll</td></tr><tr><td><strong>Meta Traffic, UGC, Posts</strong><br/><span style="color:var(--ink-muted)">Feed / Stories / Reels / UGC</span></td><td>Intent</td><td class="num">15,000</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; premium grocery, fruit, retailer promotions and occasion intent; broad audience signals; avoid excessive segmentation.</td><td><div>Platform interests mapped to avatar themes</div></td><td class="inv">Facebook Feed/Stories/In-App/Pre-Roll, Instagram Feed/Reels/Pre-Roll</td></tr><tr><td><strong>Meta Traffic, UGC, Posts</strong><br/><span style="color:var(--ink-muted)">Feed / Stories / Reels / UGC</span></td><td>Remarketing</td><td class="num">11,500</td><td class="aud">Eligible site/video/social engagers; first-party with consent; pool size TBC; no prospecting expansion where supported.</td><td><div>Remarketing pools: engagers and consented first-party</div></td><td class="inv">Eligible engagement or consented first-party pools only; validate size and format support. Facebook Feed/Stories/In-App/Pre-Roll, Instagram Feed/Reels/Pre-Roll</td></tr><tr><td><strong>Meta Advantage+</strong><br/><span style="color:var(--ink-muted)">Meta automated audiences</span></td><td>Aware</td><td class="num">61,500</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; Core 26–35, female priority for premium value recovery; extend 36–45; 18–25 recruitment test; both genders. No hard income restriction. Broad grocery/food/lifestyle; premium self-treat and occasions.</td><td><div>Platform interests mapped to avatar themes</div></td><td class="inv">Facebook Feed/Stories/In-App/Pre-Roll, Instagram Feed/Reels/Pre-Roll</td></tr><tr><td><strong>Meta Advantage+</strong><br/><span style="color:var(--ink-muted)">Meta automated audiences</span></td><td>Consideration</td><td class="num">50,500</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; premium grocery, fruit, retailer promotions and occasion intent; broad audience signals; avoid excessive segmentation.</td><td><div>Platform interests mapped to avatar themes</div></td><td class="inv">Facebook Feed/Stories/In-App/Pre-Roll, Instagram Feed/Reels/Pre-Roll</td></tr><tr><td><strong>Meta Advantage+</strong><br/><span style="color:var(--ink-muted)">Meta automated audiences</span></td><td>Intent</td><td class="num">38,800</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; premium grocery, fruit, retailer promotions and occasion intent; broad audience signals; avoid excessive segmentation.</td><td><div>Platform interests mapped to avatar themes</div></td><td class="inv">Facebook Feed/Stories/In-App/Pre-Roll, Instagram Feed/Reels/Pre-Roll</td></tr><tr><td><strong>Meta Advantage+</strong><br/><span style="color:var(--ink-muted)">Meta automated audiences</span></td><td>Remarketing</td><td class="num">15,500</td><td class="aud">Eligible site/video/social engagers; first-party with consent; pool size TBC; no prospecting expansion where supported.</td><td><div>Remarketing pools: engagers and consented first-party</div></td><td class="inv">Eligible engagement or consented first-party pools only; validate size and format support. Facebook Feed/Stories/In-App/Pre-Roll, Instagram Feed/Reels/Pre-Roll</td></tr><tr><td><strong>TikTok</strong><br/><span style="color:var(--ink-muted)">In-feed video</span></td><td>Aware</td><td class="num">11,500</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; Core 26–35, female priority for premium value recovery; extend 36–45; 18–25 recruitment test; both genders. No hard income restriction. Broad grocery/food/lifestyle; premium self-treat and occasions.</td><td><div>Platform interests mapped to avatar themes</div></td><td class="inv">TikTok run of platform</td></tr><tr><td><strong>PMax &amp; AiMax</strong><br/><span style="color:var(--ink-muted)">PMax / Search AI Max</span></td><td>Consideration</td><td class="num">65,000</td><td class="aud">Thailand (Bangkok, Nonthaburi, Pathum Thani, Samut Prakan, Chiang Mai, Phuket, Chonburi, Khon Kaen); retail stock TBC; premium grocery, fruit, retailer promotions and occasion intent; broad audience signals; avoid excessive segmentation.</td><td><div>Off-the-shelf In-Market / Affinity</div><div>Avatar keyword lists</div><div>URL list</div></td><td class="inv">Use PMax only if suitable conversion signal and landing page are confirmed; AI Max is a Search setting, not a PMax format. Search, Gmail, In-App, YouTube, Shopping, Sponsored</td></tr></tbody></table></div>
+</section>
+<section id="dv360-targeting">
+<h2>DV360 audience targeting</h2>
+<p class="section-note">ENVY only. 10 avatars, ranked by purchase propensity × volume. Off-the-shelf In-Market/Affinity category IDs: MediaCo account taxonomy. Plus Custom Affinity/Intent keyword list and Custom URL audience list per avatar. Keyword lists are in-market language, translated from this research's stated need-states. </p>
+
+<details class="market-acc" open="">
+<summary>
+<span class="market-acc-name">Thailand</span>
+<span class="market-acc-sub">10 avatars, ranked by commercial priority</span>
+</summary>
+<div class="market-acc-body">
+<p class="section-note" style="margin-bottom:18px;">10 avatars ranked by purchase propensity × volume. Source: Thailand Wave 2 BEI data, Kantar/T&amp;G demand-space indices. Sweet Treat index 136 (over-index); Special Time to Celebrate index 67 (under-index).</p>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">1</span>
+<span class="avatar-name">Premium Self-Treat Snackers</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Highest-propensity segment across markets. Strongest BEI age/gender cell: 26–35 Female. Sweet Treat index: 136 (Thailand). Highest of the Kantar markets.</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4646089</span><span>Food &amp; Drink&gt;Food&gt;Baked Goods</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4517329</span><span>Food &amp; Dining&gt;Foodies</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">แอปเปิ้ลพรีเมียม
+แอปเปิ้ลนำเข้า
+แอปเปิ้ลเอนวี่
+ซื้อแอปเปิ้ลอร่อยที่ไหน
+แอปเปิ้ลหวานกรอบ
+ไอเดียของว่างจากแอปเปิ้ล
+ของว่างให้รางวัลตัวเอง
+ของว่างเพื่อสุขภาพ
+บริการส่งผลไม้ถึงบ้าน
+ของว่างหลังเลิกงาน
+ซื้อผลไม้คุณภาพออนไลน์
+ร้านขายแอปเปิ้ลอร่อย
+ส่งผลไม้สดใกล้ฉัน
+ราคาผลไม้ตามฤดูกาล
+ประโยชน์ของแอปเปิ้ล
+ของว่างแคลอรี่ต่ำ
+ไอเดียจัดจานผลไม้
+ของหวานไม่รู้สึกผิด
+ของว่างดูแลตัวเอง
+บริการสมัครสมาชิกกล่องผลไม้</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">food.sanook.com
+wongnai.com
+shopee.co.th
+lazada.co.th
+kapook.com
+sanook.com
+mthai.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+th.theasianparent.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+tops.co.th
+shoponline.villamarket.com
+grab.com/th/en/food
+health.sanook.com
+women.sanook.com
+health.kapook.com</pre>
+</div>
+</div>
+</div>
+</details>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">2</span>
+<span class="avatar-name">Premium &amp; Branded Grocery Shoppers</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Branded/premium fruit purchase rate: 42–63% across ENVY’s demand spaces. Distinctiveness 96% (Thailand). Highest of three markets.</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4703329</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery&gt;Grocery Delivery</span></li><li><span class="chip-id">1063126591</span><span>Food &amp; Drink&gt;Food</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4585129</span><span>Shoppers&gt;Shoppers by Store Type&gt;Grocery Shoppers</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">ซูเปอร์มาร์เก็ตพรีเมียม
+ราคาผลไม้นำเข้า
+ราคาแอปเปิ้ลมีแบรนด์
+ซูเปอร์มาร์เก็ตผลไม้อร่อยที่สุด
+บริการส่งของสดถึงบ้าน
+ผลไม้ออร์แกนิกหรือผลไม้นำเข้า
+ผู้จำหน่ายผลไม้คุณภาพ
+รายการซื้อของเพื่อสุขภาพ
+เปรียบเทียบราคาผลไม้
+ซื้อผลไม้รายสัปดาห์
+สินค้านำเข้าออนไลน์
+ซูเปอร์มาร์เก็ตพรีเมียมใกล้ฉัน
+วิธีเลือกผลไม้สดคุณภาพ
+แอปเปิ้ลที่ดีที่สุดในซูเปอร์มาร์เก็ต
+แอปพลิเคชันส่งของซูเปอร์มาร์เก็ต
+เคล็ดลับเลือกผลไม้
+แผนกผลไม้ในซูเปอร์มาร์เก็ต
+คู่มือผลไม้ตามฤดูกาล
+ซื้อแอปเปิ้ลนิวซีแลนด์ที่ไหน
+วิธีดูผลไม้สุกพอดี</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">tops.co.th
+shoponline.villamarket.com
+lazada.co.th
+shopee.co.th
+wongnai.com
+sanook.com
+mthai.com
+kapook.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+th.theasianparent.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+grab.com/th/en/food
+health.sanook.com
+women.sanook.com
+food.sanook.com
+health.kapook.com</pre>
+</div>
+</div>
+</div>
+</details>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">3</span>
+<span class="avatar-name">Premium Online Grocery &amp; Delivery Shoppers</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Convenience-led premium grocery/delivery behaviour. Channel signal, not occasion signal. E-commerce/quick-commerce grocery market, Thailand.</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4703329</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery&gt;Grocery Delivery</span></li><li><span class="chip-id">1063126594</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4517569</span><span>Shoppers&gt;Shopping Enthusiasts</span></li><li><span class="chip-id">4569529</span><span>Technology&gt;Mobile Enthusiasts</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">แอปส่งของซูเปอร์มาร์เก็ต
+สั่งผลไม้สดออนไลน์
+บริการส่งผลไม้ใกล้ฉัน
+ส่งของซูเปอร์มาร์เก็ตวันเดียวถึง
+ซูเปอร์มาร์เก็ตพรีเมียมออนไลน์
+บริการส่งผลไม้นำเข้า
+โค้ดส่วนลดแอปซูเปอร์มาร์เก็ต
+สั่งของสดออนไลน์
+บริการส่งของซูเปอร์มาร์เก็ตรายสัปดาห์
+ซื้อผลไม้ในซูเปอร์มาร์เก็ตออนไลน์
+สมัครบริการส่งผลไม้ประจำ
+ซื้อผลไม้คุณภาพออนไลน์
+รีวิวแอปส่งของซูเปอร์มาร์เก็ต
+แอปส่งของซูเปอร์มาร์เก็ตที่ดีที่สุด
+บริการส่งผลไม้
+ร้านผลไม้ออนไลน์
+โปรโมชั่นแอปซูเปอร์มาร์เก็ต
+ช้อปปิ้งที่สะดวกสบาย
+ส่งผลไม้ถึงหน้าบ้าน
+ราคาผลไม้สดออนไลน์</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">lazada.co.th
+shopee.co.th
+shoponline.villamarket.com
+tops.co.th
+grab.com/th/en/food
+sanook.com
+mthai.com
+kapook.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+wongnai.com
+th.theasianparent.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+health.sanook.com
+women.sanook.com
+food.sanook.com
+health.kapook.com</pre>
+</div>
+</div>
+</div>
+</details>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">4</span>
+<span class="avatar-name">Fitness &amp; Active Lifestyle Enthusiasts</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Overlaps Feel-Good Finish and Health Focus. Functional need: energise / keep full. Filling Fuel index: 138. On-the-go index: 119 (Thailand).</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4564729</span><span>Sports &amp; Fitness&gt;Fitness Products &amp; Services&gt;Gyms &amp; Athletic Clubs</span></li><li><span class="chip-id">4568209</span><span>Sports &amp; Fitness&gt;Fitness Products &amp; Services&gt;Exercise Equipment&gt;Fitness Technology Products</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4511329</span><span>Sports &amp; Fitness&gt;Health &amp; Fitness Buffs</span></li><li><span class="chip-id">4596889</span><span>Sports &amp; Fitness&gt;Health &amp; Fitness Buffs&gt;Yoga Lovers</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">ของว่างก่อนออกกำลังกาย
+ผลไม้หลังออกกำลังกาย
+ของว่างเพิ่มพลังงานตอนเข้ายิม
+ผลไม้สำหรับนักกีฬา
+เพิ่มพลังงานแบบธรรมชาติ
+ของว่างเตรียมมื้ออาหารฟิตเนส
+ของว่างใส่กระเป๋าออกกำลังกาย
+ไอเดียของว่างฟื้นฟูกล้ามเนื้อ
+ผลไม้ช่วยเติมน้ำในร่างกาย
+ผลไม้สำหรับนักวิ่ง
+ของว่างพลังงานสะอาด
+ของว่างก่อนออกกำลังกาย
+ผลไม้ในแผนอาหารฟิตเนส
+โภชนาการสำหรับไลฟ์สไตล์กระฉับกระเฉง
+ของว่างก่อนคลาสโยคะ
+ผลไม้ในโภชนาการกีฬา
+พลังงานจากน้ำตาลธรรมชาติ
+ของว่างของอินฟลูเอนเซอร์สายฟิตเนส
+ของว่างเพื่อสุขภาพใส่กระเป๋ายิม
+โภชนาการฟื้นฟูหลังออกกำลังกาย</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">pobpad.com
+hd.co.th
+health.sanook.com
+health.kapook.com
+thaihealth.or.th
+sanook.com
+mthai.com
+kapook.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+wongnai.com
+th.theasianparent.com
+shopee.co.th
+lazada.co.th
+tops.co.th
+shoponline.villamarket.com
+grab.com/th/en/food
+women.sanook.com
+food.sanook.com</pre>
+</div>
+</div>
+</div>
+</details>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">5</span>
+<span class="avatar-name">Health &amp; Wellness-Conscious Professionals</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Health demand spaces: 54% of all fruit occasions regionally. Category whitespace, unbranded. Filling Fuel index: 138. On-the-go index: 119 (Thailand).</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4710169</span><span>Home &amp; Garden&gt;Water Purifiers</span></li><li><span class="chip-id">4563169</span><span>Sports &amp; Fitness&gt;Fitness Products &amp; Services</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4706569</span><span>Food &amp; Dining&gt;Prefers Organic Food</span></li><li><span class="chip-id">4511329</span><span>Sports &amp; Fitness&gt;Health &amp; Fitness Buffs</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">ไอเดียของว่างเพื่อสุขภาพ
+ผลไม้น้ำตาลต่ำ
+ผลไม้ไฟเบอร์สูง
+ผลไม้ดีต่อการควบคุมอาหาร
+พฤติกรรมการกินเพื่อสุขภาพ
+ข้อมูลโภชนาการของผลไม้
+ของว่างเพื่อสุขภาพในที่ทำงาน
+การกินแบบคลีน
+ผลไม้ช่วยควบคุมน้ำหนัก
+ผลไม้สำหรับอาหารสมดุล
+เคล็ดลับไลฟ์สไตล์เพื่อสุขภาพ
+ผลไม้เทียบกับขนมแปรรูป
+ไอเดียของว่างเพื่อสุขภาพกาย
+ผลไม้ที่มีสารอาหารสูง
+การกินอย่างมีสติด้วยผลไม้
+บริการส่งของว่างเพื่อสุขภาพ
+ประโยชน์สารต้านอนุมูลอิสระในผลไม้
+ปริมาณผลไม้ที่ควรทานต่อวัน
+สมัครสมาชิกของว่างเพื่อสุขภาพ
+ผลไม้ที่แพทย์แนะนำ</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">pobpad.com
+hd.co.th
+thaihealth.or.th
+health.sanook.com
+health.kapook.com
+sanook.com
+mthai.com
+kapook.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+wongnai.com
+th.theasianparent.com
+shopee.co.th
+lazada.co.th
+tops.co.th
+shoponline.villamarket.com
+grab.com/th/en/food
+women.sanook.com
+food.sanook.com</pre>
+</div>
+</div>
+</div>
+</details>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">6</span>
+<span class="avatar-name">Family Grocery Shoppers (Kids’ Lunchboxes)</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Family grocery basket-volume audience. Lower propensity for ENVY’s own occasion. Reach/tertiary layer. Everyday Family Sharing index: 85 (Thailand). Reach layer, not priority.</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4532209</span><span>Baby &amp; Children's Products&gt;Infant &amp; Toddler Feeding&gt;Toddler Meals</span></li><li><span class="chip-id">4500169</span><span>Education&gt;Primary &amp; Secondary Schools (K-12)</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4512169</span><span>Lifestyles &amp; Hobbies&gt;Family-Focused</span></li><li><span class="chip-id">4584529</span><span>Shoppers&gt;Shoppers by Store Type&gt;Superstore Shoppers</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">ไอเดียผลไม้ใส่กล่องข้าว
+ของว่างเพื่อสุขภาพสำหรับเด็ก
+ผลไม้สำหรับมื้อกลางวันที่โรงเรียน
+ผลไม้สำหรับเด็กกินยาก
+รายการซื้อของสำหรับครอบครัว
+ของว่างง่ายๆ สำหรับเด็ก
+ผลไม้เป็นของว่างให้ลูก
+ของว่างหลังเลิกเรียน
+ผลไม้แพ็คสำหรับทั้งครอบครัว
+ผลไม้ที่เหมาะกับเด็ก
+เคล็ดลับจัดกล่องข้าวกลางวัน
+วางแผนมื้ออาหารครอบครัว
+ของว่างเพื่อสุขภาพสำหรับลูก
+วิธีตัดผลไม้ให้เด็ก
+ของว่างเปิดเทอม
+ซื้อของประจำสัปดาห์สำหรับครอบครัว
+ผลไม้สำหรับเด็กวัยหัดเดิน
+จานผลไม้สำหรับครอบครัว
+กล่องของว่างสำหรับเด็ก
+เคล็ดลับเลี้ยงลูกให้กินดี</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">th.theasianparent.com
+women.kapook.com
+tops.co.th
+lazada.co.th
+shopee.co.th
+sanook.com
+mthai.com
+kapook.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+wongnai.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+shoponline.villamarket.com
+grab.com/th/en/food
+health.sanook.com
+women.sanook.com
+food.sanook.com</pre>
+</div>
+</div>
+</div>
+</details>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">7</span>
+<span class="avatar-name">Young Urban Professionals (Solo Self-Treat)</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">ENVY brand-proxy context: solo/intimate sharing. Targets younger urban singles/couples. Sweet Treat index: 136 (Thailand).</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4507009</span><span>Consumer Electronics&gt;Mobile Phones</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4569649</span><span>Technology&gt;Social Media Enthusiasts</span></li><li><span class="chip-id">4569889</span><span>Lifestyles &amp; Hobbies&gt;Business Professionals</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">ของว่างเพื่อสุขภาพแบบเร็วๆ
+ของว่างสำหรับคนคนเดียว
+ไอเดียให้รางวัลตัวเอง
+ผลไม้แบ่งทานทีละชิ้น
+ของว่างวางโต๊ะทำงาน
+ของว่างตอนทำงานที่บ้าน
+รายการซื้อของสำหรับคอนโด
+ของว่างพรีเมียมราคาคุ้มค่า
+ของรางวัลหลังเลิกงาน
+ของว่างดูแลตัวเองวันหยุด
+ของว่างขนาดพอดีคำ
+ผลไม้ในร้านสะดวกซื้อ
+ของว่างระหว่างเดินทาง
+ของว่างตอนเดินทางไปทำงาน
+เคล็ดลับซื้อของสำหรับคนในเมือง
+ของว่างพรีเมียมราคาประหยัด
+ซื้อของสำหรับครัวเรือนคนเดียว
+คำคมให้รางวัลตัวเอง
+ของว่างไลฟ์สไตล์คนเมือง
+การกินของคนทำงานรุ่นใหม่</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">women.sanook.com
+mthai.com
+kapook.com
+pantip.com
+khaosod.co.th
+sanook.com
+thairath.co.th
+wongnai.com
+th.theasianparent.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+shopee.co.th
+lazada.co.th
+tops.co.th
+shoponline.villamarket.com
+grab.com/th/en/food
+health.sanook.com
+food.sanook.com
+health.kapook.com</pre>
+</div>
+</div>
+</div>
+</details>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">8</span>
+<span class="avatar-name">Celebration &amp; Special-Occasion Buyers</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">ENVY Primary demand space. Self-treat / celebration-occasion signal. Gifting excluded from Kantar’s scope. Special Time to Celebrate index: 67 (Thailand).</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4558009</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning</span></li><li><span class="chip-id">4558969</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning&gt;Event Planning Services</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4584169</span><span>Lifestyles &amp; Hobbies&gt;Frequently Attends Live Events</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">ผลไม้สำหรับโอกาสพิเศษ
+ตะกร้าผลไม้สำหรับงานปาร์ตี้
+แอปเปิ้ลพรีเมียมสำหรับฉลอง
+ถาดผลไม้ปีใหม่
+จานผลไม้ต้อนรับแขก
+ผลไม้ตกแต่งโต๊ะงานเลี้ยง
+ไอเดียของว่างช่วงเทศกาล
+ของว่างต้อนรับแขกที่บ้าน
+ผลไม้สำหรับงานรวมญาติ
+ไอเดียของหวานเทศกาล
+วิธีจัดจานผลไม้สวยงาม
+ซื้อแอปเปิ้ลพรีเมียมที่ไหน
+ผลไม้สำหรับงานเลี้ยง
+ของอร่อยช่วงเทศกาล
+การจัดผลไม้แบบหรูหรา
+แอปเปิ้ลพันธุ์ไหนเหมาะทำของหวาน
+วิธีตกแต่งจานผลไม้
+โต๊ะของหวานโอกาสพิเศษ
+ผลไม้สำหรับงานสังสรรค์ครอบครัว
+ของว่างพรีเมียมต้อนรับแขก</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">sanook.com
+mthai.com
+kapook.com
+tops.co.th
+shoponline.villamarket.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+wongnai.com
+th.theasianparent.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+shopee.co.th
+lazada.co.th
+grab.com/th/en/food
+health.sanook.com
+women.sanook.com
+food.sanook.com
+health.kapook.com</pre>
+</div>
+</div>
+</div>
+</details>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">9</span>
+<span class="avatar-name">Social-Entertaining Hosts</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Entertaining/shared-snacking occasion. Adjacent to ENVY’s Special Time to Celebrate space. Social Sharing index: 75 (Thailand). Secondary layer.</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4559089</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning&gt;Party Supplies</span></li><li><span class="chip-id">4703449</span><span>Food &amp; Drink&gt;Food &amp; Grocery Delivery&gt;Restaurant Delivery &amp; Takeout</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4583569</span><span>Food &amp; Dining&gt;Frequently Dines Out</span></li><li><span class="chip-id">4517449</span><span>Lifestyles &amp; Hobbies&gt;Nightlife Enthusiasts</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">จานผลไม้ต้อนรับแขก
+ไอเดียต้อนรับแขกที่บ้าน
+ของว่างงานเลี้ยงมื้อค่ำ
+ของว่างเลี้ยงเพื่อน
+ของกินแชร์กันในงานสังสรรค์
+สูตรจัดจานผลไม้
+ของว่างทานเล่นจากผลไม้
+โต๊ะของว่างในงานปาร์ตี้
+จัดเลี้ยงจานผลไม้
+ผลไม้สำหรับงานโพลัคปาร์ตี้
+ไอเดียต้อนรับแขกแบบง่ายๆ
+ผลไม้คู่กับชีส
+ผลไม้คู่กับเครื่องดื่ม
+ของว่างงานสังสรรค์กันเอง
+ไม้ปิ้งผลไม้สำหรับงานปาร์ตี้
+ไอเดียของว่างต้อนรับแขก
+ของว่างงานเลี้ยงออฟฟิศ
+ผลไม้สำหรับปิกนิก
+เมนูเคียงบาร์บีคิวจากผลไม้
+ไอเดียต้อนรับแขกวันหยุดสุดสัปดาห์</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">wongnai.com
+grab.com/th/en/food
+food.sanook.com
+women.sanook.com
+mthai.com
+sanook.com
+kapook.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+th.theasianparent.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+shopee.co.th
+lazada.co.th
+tops.co.th
+shoponline.villamarket.com
+health.sanook.com
+health.kapook.com</pre>
+</div>
+</div>
+</div>
+</details>
+<details class="avatar-acc">
+<summary>
+<span class="avatar-rank">10</span>
+<span class="avatar-name">Wellness-Forward Parents (Better-For-You Swaps)</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Health whitespace + family overlap. Smallest avatar. Test-and-learn layer. Sweet Treat index: 136 (Thailand) vs. Everyday Health/Feel-Good Finish indices not measured here.</p>
+<div class="ot-grid">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4532089</span><span>Baby &amp; Children's Products&gt;Infant &amp; Toddler Feeding&gt;Infant Feeding Supplies</span></li><li><span class="chip-id">4531369</span><span>Baby &amp; Children's Products&gt;Childcare &amp; Education</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4512169</span><span>Lifestyles &amp; Hobbies&gt;Family-Focused</span></li><li><span class="chip-id">4706569</span><span>Food &amp; Dining&gt;Prefers Organic Food</span></li></ul></div>
+</div>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">เปลี่ยนของว่างให้ดีต่อสุขภาพลูก
+ลดน้ำตาลให้เด็ก
+ทางเลือกของว่างจากธรรมชาติ
+กินผลไม้แทนลูกอม
+ของว่างไม่มีสารปรุงแต่งสำหรับเด็ก
+การกินเพื่อสุขภาพทั้งครอบครัว
+ของว่างเด็กไม่มีสารกันบูด
+ของว่างที่ดีต่อสุขภาพมากกว่า
+ของหวานจากผลไม้สำหรับเด็ก
+นิสัยสุขภาพดีสำหรับครอบครัว
+ความหวานธรรมชาติในของว่างเด็ก
+เคล็ดลับโภชนาการเลี้ยงลูก
+แนวทางของว่างในโรงเรียน
+ลดอาหารแปรรูปสำหรับครอบครัว
+สมูทตี้ผลไม้สำหรับเด็ก
+ของหวานทางเลือกเพื่อสุขภาพ
+การเลี้ยงลูกอย่างใส่ใจเรื่องของว่าง
+ของว่างออร์แกนิกสำหรับครอบครัว
+ของว่างจากวัตถุดิบแท้สำหรับเด็ก
+กิจวัตรสุขภาพดีของครอบครัว</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">th.theasianparent.com
+thaihealth.or.th
+pobpad.com
+hd.co.th
+women.sanook.com
+sanook.com
+mthai.com
+kapook.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+wongnai.com
+shopee.co.th
+lazada.co.th
+tops.co.th
+shoponline.villamarket.com
+grab.com/th/en/food
+health.sanook.com
+food.sanook.com
+health.kapook.com</pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</details>
+
+
+
+</section>
+<section id="plan-activation">
+<h2>Plan audience activation</h2>
+<p class="section-note">From the plan’s Activation mapping tab. DV360 IDs pair with the matching Google Ads IDs for PMax audience signals. Avatar numbers match the DV360 avatar list below.</p>
+<div class="snapshot-wrap overflow-x"><table><caption>Off-the-shelf audiences (33)</caption>
+<thead><tr><th>DV360 type</th><th class="num">DV360 ID</th><th>Category</th><th class="num">Google Ads ID</th><th>Avatars</th></tr></thead><tbody><tr><td>In-Market</td><td class="num">4646209</td><td>Food &amp; Drink &gt; Food &gt; Candy, Chocolate &amp; Gum</td><td class="num">80894</td><td>1, 7</td></tr><tr><td>In-Market</td><td class="num">4646089</td><td>Food &amp; Drink &gt; Food &gt; Baked Goods</td><td class="num">80892</td><td>1</td></tr><tr><td>In-Market</td><td class="num">4703329</td><td>Food &amp; Drink &gt; Food &amp; Grocery Delivery &gt; Grocery Delivery</td><td class="num">80969</td><td>2, 3</td></tr><tr><td>In-Market</td><td class="num">1063126591</td><td>Food &amp; Drink &gt; Food</td><td class="num">81012</td><td>2</td></tr><tr><td>In-Market</td><td class="num">1063126594</td><td>Food &amp; Drink &gt; Food &amp; Grocery Delivery</td><td class="num">81057</td><td>3</td></tr><tr><td>In-Market</td><td class="num">4564729</td><td>Sports &amp; Fitness &gt; Fitness Products &amp; Services &gt; Gyms &amp; Athletic Clubs</td><td class="num">80561</td><td>4</td></tr><tr><td>In-Market</td><td class="num">4568209</td><td>Sports &amp; Fitness &gt; Fitness Products &amp; Services &gt; Exercise Equipment &gt; Fitness Technology Products</td><td class="num">80590</td><td>4</td></tr><tr><td>In-Market</td><td class="num">4710169</td><td>Home &amp; Garden &gt; Water Purifiers</td><td class="num">80985</td><td>5</td></tr><tr><td>In-Market</td><td class="num">4563169</td><td>Sports &amp; Fitness &gt; Fitness Products &amp; Services</td><td class="num">80548</td><td>5</td></tr><tr><td>In-Market</td><td class="num">4532209</td><td>Baby &amp; Children's Products &gt; Infant &amp; Toddler Feeding &gt; Toddler Meals</td><td class="num">80321</td><td>6</td></tr><tr><td>In-Market</td><td class="num">4500169</td><td>Education &gt; Primary &amp; Secondary Schools (K-12)</td><td class="num">80229</td><td>6</td></tr><tr><td>In-Market</td><td class="num">4507009</td><td>Consumer Electronics &gt; Mobile Phones</td><td class="num">80286</td><td>7</td></tr><tr><td>In-Market</td><td class="num">4558009</td><td>Gifts &amp; Occasions &gt; Party Supplies &amp; Planning</td><td class="num">80504</td><td>8</td></tr><tr><td>In-Market</td><td class="num">4558969</td><td>Gifts &amp; Occasions &gt; Party Supplies &amp; Planning &gt; Event Planning Services</td><td class="num">80512</td><td>8</td></tr><tr><td>In-Market</td><td class="num">4559089</td><td>Gifts &amp; Occasions &gt; Party Supplies &amp; Planning &gt; Party Supplies</td><td class="num">80513</td><td>9</td></tr><tr><td>In-Market</td><td class="num">4703449</td><td>Food &amp; Drink &gt; Food &amp; Grocery Delivery &gt; Restaurant Delivery &amp; Takeout</td><td class="num">80970</td><td>9</td></tr><tr><td>In-Market</td><td class="num">4532089</td><td>Baby &amp; Children's Products &gt; Infant &amp; Toddler Feeding &gt; Infant Feeding Supplies</td><td class="num">80320</td><td>10</td></tr><tr><td>In-Market</td><td class="num">4531369</td><td>Baby &amp; Children's Products &gt; Childcare &amp; Education</td><td class="num">80314</td><td>10</td></tr><tr><td>Affinity</td><td class="num">4517329</td><td>Food &amp; Dining &gt; Foodies</td><td class="num">92300</td><td>1</td></tr><tr><td>Affinity</td><td class="num">4517689</td><td>Shoppers &gt; Luxury Shoppers</td><td class="num">92501</td><td>1, 2, 8</td></tr><tr><td>Affinity</td><td class="num">4585129</td><td>Shoppers &gt; Shoppers by Store Type &gt; Grocery Shoppers</td><td class="num">93016</td><td>2</td></tr><tr><td>Affinity</td><td class="num">4517569</td><td>Shoppers &gt; Shopping Enthusiasts</td><td class="num">92500</td><td>3</td></tr><tr><td>Affinity</td><td class="num">4569529</td><td>Technology &gt; Mobile Enthusiasts</td><td class="num">92910</td><td>3</td></tr><tr><td>Affinity</td><td class="num">4511329</td><td>Sports &amp; Fitness &gt; Health &amp; Fitness Buffs</td><td class="num">90400</td><td>4, 5</td></tr><tr><td>Affinity</td><td class="num">4596889</td><td>Sports &amp; Fitness &gt; Health &amp; Fitness Buffs &gt; Yoga Lovers</td><td class="num">92943</td><td>4</td></tr><tr><td>Affinity</td><td class="num">4706569</td><td>Food &amp; Dining &gt; Prefers Organic Food</td><td class="num">92957</td><td>5, 10</td></tr><tr><td>Affinity</td><td class="num">4512169</td><td>Lifestyles &amp; Hobbies &gt; Family-Focused</td><td class="num">91000</td><td>6, 10</td></tr><tr><td>Affinity</td><td class="num">4584529</td><td>Shoppers &gt; Shoppers by Store Type &gt; Superstore Shoppers</td><td class="num">93011</td><td>6</td></tr><tr><td>Affinity</td><td class="num">4569649</td><td>Technology &gt; Social Media Enthusiasts</td><td class="num">92911</td><td>7</td></tr><tr><td>Affinity</td><td class="num">4569889</td><td>Lifestyles &amp; Hobbies &gt; Business Professionals</td><td class="num">92913</td><td>7</td></tr><tr><td>Affinity</td><td class="num">4584169</td><td>Lifestyles &amp; Hobbies &gt; Frequently Attends Live Events</td><td class="num">93008</td><td>8</td></tr><tr><td>Affinity</td><td class="num">4583569</td><td>Food &amp; Dining &gt; Frequently Dines Out</td><td class="num">93003</td><td>9</td></tr><tr><td>Affinity</td><td class="num">4517449</td><td>Lifestyles &amp; Hobbies &gt; Nightlife Enthusiasts</td><td class="num">92400</td><td>9</td></tr></tbody></table></div>
+<h3 style="margin:22px 0 4px;">Shared custom URL audience</h3>
+<p class="section-note">One URL-based custom segment shared across all avatars. Interest signals, not placements or site visitors.</p>
+<div class="copy-grid"><div class="copy-block">
+<div class="copy-label">Thailand — shared URL list (21)</div>
+<pre class="copy-pre">food.sanook.com
+wongnai.com
+shopee.co.th
+lazada.co.th
+kapook.com
+sanook.com
+mthai.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+th.theasianparent.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+tops.co.th
+shoponline.villamarket.com
+grab.com/th/en/food
+health.sanook.com
+women.sanook.com
+health.kapook.com
+women.kapook.com</pre></div></div>
+<h3 style="margin:22px 0 4px;">Activation notes</h3>
+<ul style="max-width:72ch;font-size:.9rem;"><li>DV360: validate off-the-shelf and custom audience eligibility by inventory and account.</li><li>Google Ads: PMax audience signals are not hard targeting restrictions; Google IDs reused from previous MediaCo mapping.</li><li>URL signals do not identify actual visitors or guarantee placements.</li><li>Mobile phones, water purifiers, nightlife and school categories are weak proxies; test separately or deprioritise.</li><li>Target adults for family audiences; avoid sensitive health profiling.</li><li>Original Thai keyword entries retained, including one duplicate in avatar 4.</li></ul>
+</section>
+<section id="demand-space-targeting">
+<h2>Demand-space targeting — by moment</h2>
+<p class="section-note">ENVY only. Targeting built off the Kantar/T&amp;G demand-space table above, by moment rather than by persona. Off-the-shelf In-Market/Affinity category IDs: MediaCo account taxonomy. Plus Custom Affinity/Intent keyword list and Custom URL audience list per market. Hong Kong and Singapore have no Kantar index; their lists follow the closest avatar in each market.</p>
+<details class="market-acc" open="">
+<summary>
+<span class="market-acc-name">Special Time to Celebrate</span>
+<span class="market-acc-sub">Primary demand space</span>
+</summary>
+<div class="market-acc-body">
+<p class="section-note" style="margin-bottom:12px;">Regional average = 100. Vietnam highest of the three Kantar markets, Taiwan lowest.</p>
+<div class="ot-grid" style="margin-bottom:18px;">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4558009</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning</span></li><li><span class="chip-id">4558969</span><span>Gifts &amp; Occasions&gt;Party Supplies &amp; Planning&gt;Event Planning Services</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4584169</span><span>Lifestyles &amp; Hobbies&gt;Frequently Attends Live Events</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
+</div>
+
+<details class="avatar-acc" open="">
+<summary>
+<span class="avatar-rank">TH</span>
+<span class="avatar-name">Thailand</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Index: 67 (regional average = 100).</p>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">ผลไม้สำหรับโอกาสพิเศษ
+ตะกร้าผลไม้สำหรับงานปาร์ตี้
+แอปเปิ้ลพรีเมียมสำหรับฉลอง
+ถาดผลไม้ปีใหม่
+จานผลไม้ต้อนรับแขก
+ผลไม้ตกแต่งโต๊ะงานเลี้ยง
+ไอเดียของว่างช่วงเทศกาล
+ของว่างต้อนรับแขกที่บ้าน
+ผลไม้สำหรับงานรวมญาติ
+ไอเดียของหวานเทศกาล
+วิธีจัดจานผลไม้สวยงาม
+ซื้อแอปเปิ้ลพรีเมียมที่ไหน
+ผลไม้สำหรับงานเลี้ยง
+ของอร่อยช่วงเทศกาล
+การจัดผลไม้แบบหรูหรา
+แอปเปิ้ลพันธุ์ไหนเหมาะทำของหวาน
+วิธีตกแต่งจานผลไม้
+โต๊ะของหวานโอกาสพิเศษ
+ผลไม้สำหรับงานสังสรรค์ครอบครัว
+ของว่างพรีเมียมต้อนรับแขก</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">sanook.com
+mthai.com
+kapook.com
+tops.co.th
+shoponline.villamarket.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+wongnai.com
+th.theasianparent.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+shopee.co.th
+lazada.co.th
+grab.com/th/en/food
+health.sanook.com
+women.sanook.com
+food.sanook.com
+health.kapook.com</pre>
+</div>
+</div>
+</div>
+</details>
+
+
+
+</div>
+</details>
+<details class="market-acc" open="">
+<summary>
+<span class="market-acc-name">Sweet Treat</span>
+<span class="market-acc-sub">Stretch demand space</span>
+</summary>
+<div class="market-acc-body">
+<p class="section-note" style="margin-bottom:12px;">Regional average = 100. Thailand highest of the three Kantar markets.</p>
+<div class="ot-grid" style="margin-bottom:18px;">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4646209</span><span>Food &amp; Drink&gt;Food&gt;Candy, Chocolate &amp; Gum</span></li><li><span class="chip-id">4646089</span><span>Food &amp; Drink&gt;Food&gt;Baked Goods</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4517329</span><span>Food &amp; Dining&gt;Foodies</span></li><li><span class="chip-id">4517689</span><span>Shoppers&gt;Luxury Shoppers</span></li></ul></div>
+</div>
+
+<details class="avatar-acc" open="">
+<summary>
+<span class="avatar-rank">TH</span>
+<span class="avatar-name">Thailand</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Index: 136 (regional average = 100).</p>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">แอปเปิ้ลพรีเมียม
+แอปเปิ้ลนำเข้า
+แอปเปิ้ลเอนวี่
+ซื้อแอปเปิ้ลอร่อยที่ไหน
+แอปเปิ้ลหวานกรอบ
+ไอเดียของว่างจากแอปเปิ้ล
+ของว่างให้รางวัลตัวเอง
+ของว่างเพื่อสุขภาพ
+บริการส่งผลไม้ถึงบ้าน
+ของว่างหลังเลิกงาน
+ซื้อผลไม้คุณภาพออนไลน์
+ร้านขายแอปเปิ้ลอร่อย
+ส่งผลไม้สดใกล้ฉัน
+ราคาผลไม้ตามฤดูกาล
+ประโยชน์ของแอปเปิ้ล
+ของว่างแคลอรี่ต่ำ
+ไอเดียจัดจานผลไม้
+ของหวานไม่รู้สึกผิด
+ของว่างดูแลตัวเอง
+บริการสมัครสมาชิกกล่องผลไม้</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">food.sanook.com
+wongnai.com
+shopee.co.th
+lazada.co.th
+kapook.com
+sanook.com
+mthai.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+th.theasianparent.com
+pobpad.com
+hd.co.th
+thaihealth.or.th
+tops.co.th
+shoponline.villamarket.com
+grab.com/th/en/food
+health.sanook.com
+women.sanook.com
+health.kapook.com</pre>
+</div>
+</div>
+</div>
+</details>
+
+
+
+</div>
+</details>
+<details class="market-acc" open="">
+<summary>
+<span class="market-acc-name">Everyday Health &amp; Feel-Good Finish</span>
+<span class="market-acc-sub">Category whitespace, unbranded</span>
+</summary>
+<div class="market-acc-body">
+<p class="section-note" style="margin-bottom:12px;">Combined regional share of all fruit occasions: 54% (Everyday Health 18%, Health Focus 19%, Feel-Good Finish 17%).</p>
+<div class="ot-grid" style="margin-bottom:18px;">
+<div class="ot-block"><span class="ot-label">Off-the-shelf — In-Market</span><ul class="chip-list"><li><span class="chip-id">4710169</span><span>Home &amp; Garden&gt;Water Purifiers</span></li><li><span class="chip-id">4563169</span><span>Sports &amp; Fitness&gt;Fitness Products &amp; Services</span></li><li><span class="chip-id">4564729</span><span>Sports &amp; Fitness&gt;Fitness Products &amp; Services&gt;Gyms &amp; Athletic Clubs</span></li></ul></div>
+<div class="ot-block"><span class="ot-label">Off-the-shelf — Affinity</span><ul class="chip-list"><li><span class="chip-id">4706569</span><span>Food &amp; Dining&gt;Prefers Organic Food</span></li><li><span class="chip-id">4511329</span><span>Sports &amp; Fitness&gt;Health &amp; Fitness Buffs</span></li><li><span class="chip-id">4596889</span><span>Sports &amp; Fitness&gt;Health &amp; Fitness Buffs&gt;Yoga Lovers</span></li></ul></div>
+</div>
+
+<details class="avatar-acc" open="">
+<summary>
+<span class="avatar-rank">TH</span>
+<span class="avatar-name">Thailand</span>
+</summary>
+<div class="avatar-body">
+<p class="avatar-rationale">Index: Everyday Health 76, Health Focus 93, Feel-Good Finish 98 (regional average = 100).</p>
+<div class="copy-grid">
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — keywords (20)</div>
+<pre class="copy-pre">ไอเดียของว่างเพื่อสุขภาพ
+ผลไม้น้ำตาลต่ำ
+ผลไม้ไฟเบอร์สูง
+ผลไม้ดีต่อการควบคุมอาหาร
+พฤติกรรมการกินเพื่อสุขภาพ
+ข้อมูลโภชนาการของผลไม้
+ของว่างเพื่อสุขภาพในที่ทำงาน
+การกินแบบคลีน
+ผลไม้ช่วยควบคุมน้ำหนัก
+ผลไม้สำหรับอาหารสมดุล
+เคล็ดลับไลฟ์สไตล์เพื่อสุขภาพ
+ผลไม้เทียบกับขนมแปรรูป
+ไอเดียของว่างเพื่อสุขภาพกาย
+ผลไม้ที่มีสารอาหารสูง
+การกินอย่างมีสติด้วยผลไม้
+บริการส่งของว่างเพื่อสุขภาพ
+ประโยชน์สารต้านอนุมูลอิสระในผลไม้
+ปริมาณผลไม้ที่ควรทานต่อวัน
+สมัครสมาชิกของว่างเพื่อสุขภาพ
+ผลไม้ที่แพทย์แนะนำ</pre>
+</div>
+<div class="copy-block">
+<div class="copy-label">Custom Affinity/Intent audience — URLs (20)</div>
+<pre class="copy-pre">pobpad.com
+hd.co.th
+thaihealth.or.th
+health.sanook.com
+health.kapook.com
+sanook.com
+mthai.com
+kapook.com
+khaosod.co.th
+thairath.co.th
+pantip.com
+wongnai.com
+th.theasianparent.com
+shopee.co.th
+lazada.co.th
+tops.co.th
+shoponline.villamarket.com
+grab.com/th/en/food
+women.sanook.com
+food.sanook.com</pre>
+</div>
+</div>
+</div>
+</details>
+
+
+
+</div>
+</details>
+</section>
+</div>
+<script>
+(function(){
+  function hexToRgb(hex){
+    hex = hex.trim().replace('#','');
+    if(hex.length===3){ hex = hex.split('').map(function(c){return c+c;}).join(''); }
+    var n = parseInt(hex,16);
+    return { r:(n>>16)&255, g:(n>>8)&255, b:n&255 };
+  }
+  function lerp(a,b,t){ return a + (b-a)*t; }
+  function mix(c1,c2,t){
+    return {
+      r: Math.round(lerp(c1.r,c2.r,t)),
+      g: Math.round(lerp(c1.g,c2.g,t)),
+      b: Math.round(lerp(c1.b,c2.b,t))
+    };
+  }
+  function toCss(rgb){ return 'rgb('+rgb.r+','+rgb.g+','+rgb.b+')'; }
+  function luminance(rgb){
+    var a = [rgb.r,rgb.g,rgb.b].map(function(v){
+      v/=255;
+      return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4);
+    });
+    return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2];
+  }
+
+  var MIN = 0.45, MAX = 1.45;
+
+  function paintHeat(){
+    var css = getComputedStyle(document.documentElement);
+    var low = hexToRgb(css.getPropertyValue('--heat-low'));
+    var high = hexToRgb(css.getPropertyValue('--heat-high'));
+    document.querySelectorAll('.cell.heat').forEach(function(cell){
+      var v = parseFloat(cell.getAttribute('data-value'));
+      var t = Math.max(0, Math.min(1, (v-MIN)/(MAX-MIN)));
+      var rgb = mix(low, high, t);
+      cell.style.background = toCss(rgb);
+      cell.style.color = luminance(rgb) > 0.42 ? '#241014' : '#FFF7F4';
+    });
+  }
+
+  // Market-specific BEI-derived multipliers (Vietnam Wave 3; Thailand, Taiwan, Hong Kong, Singapore Wave 2) (see the marginal
+  // tables and callouts in each tab for how each of these is calculated).
+  var DATA_VN = [
+    {label:'18–25', gender:'Male',   value:0.82},
+    {label:'18–25', gender:'Female', value:0.92},
+    {label:'26–35', gender:'Male',   value:0.90},
+    {label:'26–35', gender:'Female', value:1.02},
+    {label:'36–45', gender:'Male',   value:1.12},
+    {label:'36–45', gender:'Female', value:1.26},
+    {label:'46–60', gender:'Male',   value:0.90},
+    {label:'46–60', gender:'Female', value:1.02}
+  ];
+  var DATA_TH = [
+    {label:'18–25', gender:'Male',   value:0.60},
+    {label:'18–25', gender:'Female', value:0.68},
+    {label:'26–35', gender:'Male',   value:0.97},
+    {label:'26–35', gender:'Female', value:1.09},
+    {label:'36–45', gender:'Male',   value:0.97},
+    {label:'36–45', gender:'Female', value:1.09},
+    {label:'46–60', gender:'Male',   value:0.94},
+    {label:'46–60', gender:'Female', value:1.06}
+  ];
+  var DATA_TW = [
+    {label:'18–25', gender:'Male',   value:0.84},
+    {label:'18–25', gender:'Female', value:0.95},
+    {label:'26–35', gender:'Male',   value:1.27},
+    {label:'26–35', gender:'Female', value:1.43},
+    {label:'36–45', gender:'Male',   value:0.84},
+    {label:'36–45', gender:'Female', value:0.95},
+    {label:'46–60', gender:'Male',   value:0.84},
+    {label:'46–60', gender:'Female', value:0.95}
+  ];
+  var DATA_HK = [
+    {label:'18–25', gender:'Male',   value:0.57},
+    {label:'18–25', gender:'Female', value:0.70},
+    {label:'26–35', gender:'Male',   value:0.99},
+    {label:'26–35', gender:'Female', value:1.21},
+    {label:'36–45', gender:'Male',   value:1.12},
+    {label:'36–45', gender:'Female', value:1.37},
+    {label:'46–60', gender:'Male',   value:0.81},
+    {label:'46–60', gender:'Female', value:0.99}
+  ];
+  var DATA_SG = [
+    {label:'18–25', gender:'Male',   value:0.55},
+    {label:'18–25', gender:'Female', value:0.49},
+    {label:'26–35', gender:'Male',   value:1.35},
+    {label:'26–35', gender:'Female', value:1.23},
+    {label:'36–45', gender:'Male',   value:1.25},
+    {label:'36–45', gender:'Female', value:1.13},
+    {label:'46–60', gender:'Male',   value:0.90},
+    {label:'46–60', gender:'Female', value:0.82}
+  ];
+
+  var svgNS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs){
+    var e = document.createElementNS(svgNS, tag);
+    for(var k in attrs){ e.setAttribute(k, attrs[k]); }
+    return e;
+  }
+
+  function renderChart(svgId, DATA){
+    var svg = document.getElementById(svgId);
+    if(!svg) return;
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var css = getComputedStyle(document.documentElement);
+    var maleColor = css.getPropertyValue('--male').trim();
+    var femaleColor = css.getPropertyValue('--female').trim();
+    var gridColor = css.getPropertyValue('--chart-grid').trim();
+    var inkMuted = css.getPropertyValue('--ink-muted').trim();
+    var ink = css.getPropertyValue('--ink').trim();
+
+    var W = 860, H = 340;
+    var padL = 46, padR = 16, padT = 16, padB = 46;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var yMax = 1.6;
+
+    [0,0.4,0.8,1.2,1.6].forEach(function(gv){
+      var y = padT + plotH - (gv/yMax)*plotH;
+      svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,stroke:gridColor,'stroke-width':1}));
+      var t = document.createElementNS(svgNS,'text');
+      t.setAttribute('x', padL-8); t.setAttribute('y', y+4);
+      t.setAttribute('text-anchor','end'); t.setAttribute('font-size','11');
+      t.setAttribute('fill', inkMuted); t.setAttribute('font-family','Inter,sans-serif');
+      t.textContent = gv.toFixed(2)+'x';
+      svg.appendChild(t);
+    });
+    var y1 = padT + plotH - (1/yMax)*plotH;
+    var baseline = el('line',{x1:padL,x2:W-padR,y1:y1,y2:y1,stroke:ink,'stroke-width':1,'stroke-dasharray':'3,4','opacity':'0.5'});
+    svg.appendChild(baseline);
+
+    var groups = ['18–25','26–35','36–45','46–60'];
+    var groupW = plotW/groups.length;
+    var barW = groupW*0.28;
+    var gap = groupW*0.06;
+
+    groups.forEach(function(g, gi){
+      var gx = padL + gi*groupW;
+      var items = DATA.filter(function(d){return d.label===g;});
+      items.forEach(function(d, di){
+        var barH = (d.value/yMax)*plotH;
+        var x = gx + groupW/2 - barW - gap/2 + di*(barW+gap);
+        var y = padT + plotH - barH;
+        var color = d.gender==='Male' ? maleColor : femaleColor;
+        var rect = el('rect',{x:x, y:y, width:barW, height:barH, rx:4, fill:color, class:'bar-rect'});
+        rect.setAttribute('data-tip', g+' · '+d.gender+' · '+d.value.toFixed(2)+'x');
+        svg.appendChild(rect);
+
+        var val = document.createElementNS(svgNS,'text');
+        val.setAttribute('x', x+barW/2); val.setAttribute('y', y-6);
+        val.setAttribute('text-anchor','middle'); val.setAttribute('font-size','12');
+        val.setAttribute('font-weight','700'); val.setAttribute('fill', ink);
+        val.setAttribute('font-family','Inter,sans-serif');
+        val.textContent = d.value.toFixed(2)+'x';
+        svg.appendChild(val);
+      });
+      var lbl = document.createElementNS(svgNS,'text');
+      lbl.setAttribute('x', gx+groupW/2); lbl.setAttribute('y', H-padB+22);
+      lbl.setAttribute('text-anchor','middle'); lbl.setAttribute('font-size','12');
+      lbl.setAttribute('fill', inkMuted); lbl.setAttribute('font-family','Inter,sans-serif');
+      lbl.setAttribute('font-weight','600');
+      lbl.textContent = g;
+      svg.appendChild(lbl);
+    });
+
+    var tip = document.getElementById('tooltip');
+    svg.querySelectorAll('.bar-rect').forEach(function(bar){
+      bar.addEventListener('mouseenter', function(){
+        tip.textContent = bar.getAttribute('data-tip');
+        tip.style.opacity = '1';
+      });
+      bar.addEventListener('mousemove', function(e){
+        tip.style.left = e.clientX+'px';
+        tip.style.top = e.clientY+'px';
+      });
+      bar.addEventListener('mouseleave', function(){ tip.style.opacity='0'; });
+    });
+  }
+
+  function repaint(){
+    paintHeat();
+    renderChart('chart-thailand', DATA_TH);
+  }
+
+  var TAB_NAMES = ['thailand'];
+  function activateTab(name){
+    if(TAB_NAMES.indexOf(name) === -1) name = 'thailand';
+    document.querySelectorAll('.tab').forEach(function(b){
+      var active = b.getAttribute('data-tab') === name;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.market-panel').forEach(function(p){
+      p.hidden = (p.id !== 'panel-'+name);
+    });
+    
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    var tip = document.createElement('div');
+    tip.className = 'tooltip';
+    tip.id = 'tooltip';
+    document.body.appendChild(tip);
+
+    document.querySelectorAll('.tab').forEach(function(btn){
+      btn.addEventListener('click', function(){ activateTab(btn.getAttribute('data-tab')); });
+    });
+
+    var initial = (location.hash || '').replace('#','');
+    activateTab(initial);
+    repaint();
+  });
+
+  window.addEventListener('hashchange', function(){
+    activateTab((location.hash || '').replace('#',''));
+  });
+
+  try{
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+  }catch(e){}
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+})();
+</script>
+</body>
+</html>
